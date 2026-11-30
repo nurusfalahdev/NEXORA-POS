@@ -169,8 +169,14 @@
                         </tr>
 
                         <tr v-if="produk.length === 0">
-                            <td colspan="7" class="text-center">
-                                Data produk kosong
+                            <td colspan="7" class="text-center py-5">
+                                <i class="bi bi-box-seam fs-1 text-secondary"></i>
+
+                                <h5 class="mt-3">Data Produk Kosong</h5>
+
+                                <p class="text-secondary">
+                                    Belum ada produk yang tersedia.
+                                </p>
                             </td>
                         </tr>
                     </tbody>
@@ -350,7 +356,6 @@ const saveEdit = async () => {
         Swal.fire(error.message);
     }
 }
-
 
 const tambah = ref({
     kode: '',
