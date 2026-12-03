@@ -10,56 +10,28 @@ class CustomerController extends Controller
     public function index()
     {
         $customer = Customer::all();
-        confirmDelete('Hapus Data', 'Apakah anda yakin ingin menghapus data ini ?', 'Hapus', 'Batal');
-        return view('customer.index', compact('customer'));
+        return response()->json([
+            'success' => true,
+            'message' => 'data customer berhasil di dapatkan',
+            'data' => $customer
+        ], 200);
     }
 
-
-
-    public function store(Request $request)
+    public function store(Request $req)
     {
-        $validated = $request->validate([
-            'customer_id' => 'required',
+        $validated = $req->validate([
             'nama' => 'required',
+            'customer_id' => 'required',
             'alamat' => 'required',
-            'no_tlp' => 'required',
-        ], [
-            'customer_id.required' => 'Harap Masukan Kode Customer',
-            'nama.required' => 'Nama Diperlukan',
-            'alamat.required' => 'Alamat Diperlukan',
-            'no_tlp.required' => 'No Tlpon Diperlukan',
+            'no_tlp' => 'required'
         ]);
 
-        Customer::create($validated);
-        toast()->success('Data Berhasil Di Tambahkan');
-        return redirect()->route('master-data.toko.index');
-    }
+        $customeradd = Customer::create($validated);
 
-    public function update(Request $update, $id)
-    {
-        $validated = $update->validate([
-            'customer_id' => 'required',
-            'nama' => 'required',
-            'alamat' => 'required',
-            'no_tlp' => 'required',
-        ], [
-            'customer.required' => 'Harap Masukan Kode Customer',
-            'nama.required' => 'Nama Diperlukan',
-            'alamat.required' => 'Alamat Diperlukan',
-            'no_tlp.required' => 'No Tlpon Diperlukan',
+        return response()->json([
+            'success' => true,
+            'message' => 'data customer berhasil di add',
+            'data' => $customeradd
         ]);
-
-        $customer = Customer::findOrFail($id);
-        $customer->update($validated);
-        toast()->success('Data Berhasil Di Edit');
-        return redirect()->route('master-data.toko.index');
-    }
-
-    public function destroy(String $id)
-    {
-        $customer = Customer::findOrFail($id);
-        $customer->delete();
-        toast()->success('Data Berhasil Di Hapus ');
-        return redirect()->route('master-data.toko.index');
     }
 }

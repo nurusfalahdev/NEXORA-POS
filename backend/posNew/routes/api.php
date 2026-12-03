@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\Notacontroller;
 use App\Http\Controllers\Productscontroller;
 use Illuminate\Http\Request;
@@ -15,12 +16,14 @@ Route::post('/produk', [Productscontroller::class, 'store']);
 Route::put('/produk/{id}', [Productscontroller::class, 'update']);
 Route::delete('/produk/{id}', [ProductsController::class, 'destroy']);
 
+// excel import
+Route::post('/produk/import', [Productscontroller::class, 'importExcel']);
+// export excel
+Route::get('/produk/export', [Productscontroller::class, 'exportExcel']);
+
+// customer
+Route::get('/customer', [CustomerController::class, 'index']);
+Route::post('/customer', [CustomerController::class, 'store']);
 
 // kirim
 Route::get('/kirim', [Notacontroller::class, 'index']);
-
-// excel import
-Route::post('/produk/import', [Productscontroller::class, 'importExcel']);
-
-// export excel
-Route::get('/produk/export', [Productscontroller::class, 'exportExcel']);
