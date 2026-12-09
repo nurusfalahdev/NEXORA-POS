@@ -24,6 +24,8 @@ Route::get('/produk/export', [Productscontroller::class, 'exportExcel']);
 // customer
 Route::get('/customer', [CustomerController::class, 'index']);
 Route::post('/customer', [CustomerController::class, 'store']);
+Route::put('/customer/{id}', [CustomerController::class, 'update']);
+Route::delete('/customer/{id}', [CustomerController::class, 'destroy']);
 
 // kirim
 Route::get('/kirim', [Notacontroller::class, 'index']);

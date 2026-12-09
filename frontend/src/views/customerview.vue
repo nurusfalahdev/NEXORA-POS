@@ -36,7 +36,7 @@
                             </span>
 
                             <input v-model="formCustomer.customer_id" type="text" id="customer_id" class="form-control"
-                                placeholder="Contoh: Cust-0001">
+                                placeholder="Contoh: Cust-0001" readonly>
                         </div>
                     </div>
 
@@ -175,7 +175,7 @@
                         </button>
 
                         <!-- HAPUS -->
-                        <button class="btn-solid theme-danger">
+                        <button class="btn-solid theme-danger" @click="destroy(cust.id)">
                             Hapus
                         </button>
 
@@ -281,7 +281,7 @@ const datacari = computed(() => {
 const editCustomer = async (cust) => {
 
     // Ambil ID pelanggan
-    editingId.value = cust.customer_id;
+    editingId.value = cust.id;
 
     // Isi form dengan data pelanggan
     formCustomer.value = {
@@ -299,6 +299,22 @@ const editCustomer = async (cust) => {
         behavior: 'smooth',
         block: 'start'
     });
+
+    if (!editingId.value) {
+        const duplikat = customer.value.some((cust) =>
+            cust.nama.toLowerCase() === formCustomer.value.nama.toLowerCase() &&
+            cust.no_tlp === formCustomer.value.no_tlp
+        );
+
+        if (duplikat) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Data Duplikat!',
+                text: 'Customer dengan nama dan nomor telepon tersebut sudah terdaftar.'
+            });
+            return;
+        }
+    }
 
 };
 
@@ -405,10 +421,83 @@ const tambahdata = async () => {
 
 };
 
-
 // LOAD DATA
 onMounted(() => {
     getCustomer();
 });
+
+
+// nomor customer otomatis
+const kode_cust = ref('cust001');
+
+
+const generatekode = async () => {
+    const response = await fetch('http://localhost:8000/api/customer')
+    const result = await response.json()
+
+    kode_cust.value = 'CUST' + '-' +
+        String(result.data.length + 1).padStart(3, '0')
+    formCustomer.value.customer_id = kode_cust.value
+
+    //Tapi ini hanya cocok jika customer_id bukan AUTO_INCREMENT 
+    // numerik. Kalau customer_id kamu AUTO_INCREMENT, 
+    // kode CUST001 harus disimpan di kolom terpisah kode_customer. 
+}
+
+onMounted(() => {
+    generatekode()
+})
+
+
+// delete data
+
+const destroy = async (id) => {
+    try {
+        const konfirmasi = await Swal.fire({
+            title: 'Hapus customer?',
+            text: 'Data customer yang dihapus tidak dapat dikembalikan!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal'
+        });
+        if (!konfirmasi.isConfirmed) {
+            return;
+        }
+
+        const response = await fetch(`http://127.0.0.1:8000/api/customer/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            throw new Error(hasil.message || "gagal menghapus customer");
+        }
+
+        await Swal.fire({
+            icon: 'success',
+            title: 'Berhasil!',
+            text: 'customer berhasil dihapus.',
+            timer: 2000,
+            showConfirmButton: false
+        });
+
+        await getCustomer();
+    } catch (error) {
+        console.error(error);
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Gagal!',
+            text: error.message
+        });
+    }
+}
 
 </script>
