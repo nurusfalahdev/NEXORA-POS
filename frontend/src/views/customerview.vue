@@ -185,7 +185,7 @@
                 <!-- EMPTY DATA -->
                 <tr v-if="datacari.length === 0">
 
-                    <td colspan="5" class="text-center py-5">
+                    <td colspan="6" class="text-center py-5">
 
                         <i class="bi bi-box-seam fs-1 text-secondary"></i>
 

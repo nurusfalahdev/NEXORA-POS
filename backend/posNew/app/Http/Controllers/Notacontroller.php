@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Customer;
 use App\Models\Products;
 use App\Models\Nota;
 use App\Models\Nota_items;
@@ -13,22 +12,8 @@ class Notacontroller extends Controller
 {
     public function index(Request $request)
     {
-        // $customers = Customer::all();
-        // $produks   = Products::all();
-
-        // $produk = Nota::with('customer')->get();
-
-        // $nomor = (new Nota)->nomor();
-
-
-        // return view('invoice.index', compact(
-        //     'produk',
-        //     'customers',
-        //     'produks',
-        //     'nomor'
-        // ));
-
         $nota = Nota::all();
+
         return response()->json([
             'success' => true,
             'message' => 'Data nota berhasil diambil',
@@ -38,110 +23,78 @@ class Notacontroller extends Controller
 
     public function store(Request $request)
     {
-        DB::beginTransaction();
-
-        try {
-
-            $nota = Nota::create([
-                'no_nota' => $request->no_nota,
-                'tanggal' => $request->tanggal,
-                'customer_id' => $request->customer_id,
-                'keterangan' => $request->keterangan,
-                'total' => $request->total,
-            ]);
-
-            foreach ($request->items as $item) {
-                Nota_items::create([
-                    'nota_id' => $nota->id,
-                    'product_id' => $item['product_id'],
-                    'kode' => $item['kode'],
-                    'qty' => $item['qty'],
-                    'harga' => $item['harga'],
-                    'subtotal' => $item['subtotal'],
-                ]);
-            }
-
-            DB::commit();
-            toast()->success('Invoice berhasil di disimpan');
-            return redirect()->route('invoice.index');
-        } catch (\Exception $e) {
-
-            DB::rollBack();
-
-            return redirect()->back()->with('error', $e->getMessage());
-        }
-    }
-
-
-
-    public function update(Request $request, $id)
-    {
-        $nota = Nota::findOrFail($id);
-
-        $nota->update([
-            'tanggal' => $request->tanggal,
-            'customer_id' => $request->customer_id,
-            'keterangan' => $request->keterangan,
-            'total' => $request->total,
+        $request->validate([
+            'no_nota' => 'required|string|unique:notas,no_nota',
+            'tanggal' => 'required|date',
+            'customer_id' => 'required',
+            'keterangan' => 'nullable|string',
+            'items' => 'required|array|min:1',
+            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.kode' => 'required|string',
+            'items.*.qty' => 'required|integer|min:1',
         ]);
 
-        $savedItemIds = [];
+        try {
+            $nota = DB::transaction(function () use ($request) {
 
-        foreach ($request->items as $item) {
-
-            if (!empty($item['id'])) {
-
-                $notaItem = Nota_items::find($item['id']);
-
-                if ($notaItem) {
-
-                    $notaItem->update([
-                        'product_id' => $item['product_id'],
-                        'kode' => $item['kode'],
-                        'qty' => $item['qty'],
-                        'harga' => $item['harga'],
-                        'subtotal' => $item['subtotal'],
-                    ]);
-
-                    $savedItemIds[] = $notaItem->id;
-                }
-            } else {
-
-                $newItem = $nota->items()->create([
-                    'product_id' => $item['product_id'],
-                    'kode' => $item['kode'],
-                    'qty' => $item['qty'],
-                    'harga' => $item['harga'],
-                    'subtotal' => $item['subtotal'],
+                // SIMPAN INFORMASI NOTA
+                $nota = Nota::create([
+                    'no_nota' => $request->no_nota,
+                    'tanggal' => $request->tanggal,
+                    'customer_id' => $request->customer_id,
+                    'keterangan' => $request->keterangan,
+                    'total' => 0,
                 ]);
 
-                $savedItemIds[] = $newItem->id;
-            }
+                $total = 0;
+
+                // SIMPAN DETAIL BARANG
+                foreach ($request->items as $item) {
+
+                    $produk = Products::findOrFail($item['product_id']);
+
+                    // Ambil harga produk
+                    $harga = $produk->harga ?? $produk->Harga ?? 0;
+
+                    $qty = (int) $item['qty'];
+
+                    // Hitung subtotal
+                    $subtotal = (float) $harga * $qty;
+
+                    // Simpan ke tabel nota_items
+                    Nota_items::create([
+                        'nota_id' => $nota->id,
+                        'product_id' => $produk->id,
+                        'kode' => $produk->kode,
+                        'qty' => $qty,
+                        'harga' => $harga,
+                        'subtotal' => $subtotal,
+                    ]);
+
+                    // Tambahkan ke total nota
+                    $total += $subtotal;
+                }
+
+                // UPDATE TOTAL NOTA
+                $nota->update([
+                    'total' => $total,
+                ]);
+
+                return $nota;
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Nota berhasil disimpan',
+                'data' => $nota,
+            ], 201);
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal menyimpan nota',
+                'error' => $e->getMessage(),
+            ], 500);
         }
-
-        $nota->items()
-            ->whereNotIn('id', $savedItemIds)
-            ->delete();
-
-        toast()->success('Data berhasil di Update');
-        return redirect()
-            ->route('invoice.index');
-    }
-
-    public function destroy(string $id)
-    {
-        $nota = Nota::findOrFail($id);
-        $nota->items()->delete();
-        $nota->delete();
-        toast()->success('Data berhasil dihapus');
-        return redirect()->route('invoice.index');
-    }
-
-
-    public function print($id)
-    {
-        $print = Nota::with(['customer', 'items.product'])->findOrFail($id);
-
-        return view('Print-invoice', compact('print'));
     }
 }

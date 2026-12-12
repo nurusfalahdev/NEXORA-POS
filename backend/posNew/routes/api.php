@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\Datanotacontroller;
 use App\Http\Controllers\Notacontroller;
 use App\Http\Controllers\Productscontroller;
 use Illuminate\Http\Request;
@@ -29,3 +30,9 @@ Route::delete('/customer/{id}', [CustomerController::class, 'destroy']);
 
 // kirim
 Route::get('/kirim', [Notacontroller::class, 'index']);
+Route::post('/kirim', [Notacontroller::class, 'store']);
+
+
+// data nota
+Route::get('/nota-items', [Datanotacontroller::class, 'index']);
+Route::get('/nota-items/{id}', [Datanotacontroller::class, 'show']);

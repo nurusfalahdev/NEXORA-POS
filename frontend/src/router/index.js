@@ -41,6 +41,11 @@ const router = createRouter({
       name: "tambahkirim",
       component: () => import("@/views/tambahkirimview.vue"),
     },
+    {
+      path: "/nota",
+      name: "nota",
+      component: () => import("@/views/notaview.vue"),
+    }
 
     // TERJUAL
     // {
