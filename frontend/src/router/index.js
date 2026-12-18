@@ -45,7 +45,14 @@ const router = createRouter({
       path: "/nota",
       name: "nota",
       component: () => import("@/views/notaview.vue"),
+    },
+    {
+      path: "/nota/:id",
+      name: "detailnota",
+      component: () => import("@/views/detailnotaview.vue"),
     }
+
+
 
     // TERJUAL
     // {

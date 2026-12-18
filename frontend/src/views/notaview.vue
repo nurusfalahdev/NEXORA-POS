@@ -40,7 +40,7 @@
                         <div class="fw-bold">NOTA / INVOICE</div>
 
                         <div class="text-muted small mt-2">
-                            Alamat: {{ alamatToko }}
+                            Alamat: {{ namaToko }}
                         </div>
 
                         <div class="text-muted small">
@@ -83,12 +83,11 @@
                 </div>
 
                 <!-- TABEL BARANG -->
-                <div class="table-responsive">
+                <div class="table-responsive text-center">
                     <table class="table  nota-table mb-0">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
-                                <th width="15%">Kode</th>
                                 <th>Nama Barang</th>
                                 <th width="12%">Qty</th>
                                 <th width="18%">Harga</th>
@@ -101,8 +100,6 @@
                                 <td class="text-center">
                                     {{ index + 1 }}
                                 </td>
-
-                                <td>{{ barang.kode || "-" }}</td>
 
                                 <td>{{ barang.nama || "-" }}</td>
 
@@ -209,14 +206,7 @@ const invoice = ref(null);
 const loading = ref(false);
 const errorMessage = ref("");
 
-// Identitas toko
-const alamatToko = "Isi alamat toko";
-const teleponToko = "Isi nomor telepon toko";
-
-
 // MENGAMBIL DATA NOTA
-
-
 const getData = async () => {
     try {
         loading.value = true;
@@ -269,6 +259,12 @@ const getData = async () => {
                 nota.customer?.nama ||
                 "-",
 
+            teleponToko:
+                nota.customer?.no_tlp ||
+                nota.customer?.no ||
+                nota.customer?.telepon ||
+                "-",
+
             alamatPelanggan:
                 nota.customer?.alamat || "",
 
@@ -306,6 +302,10 @@ const namaToko = computed(() => {
 
 const alamatPelanggan = computed(() => {
     return invoice.value?.alamatPelanggan || "";
+});
+
+const teleponToko = computed(() => {
+    return invoice.value?.teleponToko || "";
 });
 
 const tanggalNota = computed(() => {
@@ -499,7 +499,7 @@ onMounted(() => {
 
 @media print {
     @page {
-        size: 9.5in 5.5in;
+        size: 5.5in 9.5in;
         margin: 0.2in;
     }
 

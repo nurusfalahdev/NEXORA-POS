@@ -12,7 +12,7 @@ class Notacontroller extends Controller
 {
     public function index(Request $request)
     {
-        $nota = Nota::all();
+        $nota = Nota::with('customer')->get();
 
         return response()->json([
             'success' => true,
@@ -93,6 +93,39 @@ class Notacontroller extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Gagal menyimpan nota',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function destroy($id)
+    {
+        $nota = Nota::find($id);
+
+        if (!$nota) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Nota tidak ditemukan',
+            ], 404);
+        }
+
+        try {
+            DB::transaction(function () use ($nota) {
+                // Hapus detail nota
+                $nota->items()->delete();
+
+                // Hapus nota
+                $nota->delete();
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Nota berhasil dihapus',
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal menghapus nota',
                 'error' => $e->getMessage(),
             ], 500);
         }

@@ -60,9 +60,10 @@
                             </label>
 
                             <select class="form-control fw-semibold text-danger" v-model="keterangan">
+                                <option value="">Pilih Metode Pembayaran</option>
                                 <option value="CASH">CASH</option>
                                 <option value="TRANSFER">TRANSFER</option>
-                                <option value="TF / CASH">TF / CASH</option>
+                                <option value="TRANSFER / CASH">TRANSFER / CASH</option>
                                 <option value="BELUM BAYAR">BELUM BAYAR</option>
                             </select>
 
@@ -456,6 +457,17 @@ const simpanInvoice = async () => {
             Number(baris.qty) >= 1
         );
     });
+
+    const keteranganValid = keterangan.value.trim();
+    if (!keteranganValid) {
+        Swal.fire(
+            "Peringatan",
+            "Pilih metode pembayaran terlebih dahulu",
+            "warning"
+        );
+
+        return;
+    }
 
     if (itemsValid.length === 0) {
         Swal.fire(

@@ -31,6 +31,7 @@ Route::delete('/customer/{id}', [CustomerController::class, 'destroy']);
 // kirim
 Route::get('/kirim', [Notacontroller::class, 'index']);
 Route::post('/kirim', [Notacontroller::class, 'store']);
+Route::delete('/kirim/{id}', [Notacontroller::class, 'destroy']);
 
 
 // data nota

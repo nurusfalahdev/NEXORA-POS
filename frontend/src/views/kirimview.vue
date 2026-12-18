@@ -32,7 +32,6 @@
                                 <th scope="col">No Nota</th>
                                 <th scope="col">Tanggal</th>
                                 <th scope="col">Customer/toko</th>
-                                <th scope="col">Jenis</th>
                                 <th scope="col">Keterangan</th>
                                 <th scope="col">Total</th>
                                 <th scope="col">Aksi</th>
@@ -43,12 +42,19 @@
                                 <td>{{ (currentPage - 1) * perPage + index + 1 }}</td>
                                 <td>{{ data.no_nota }}</td>
                                 <td>{{ data.tanggal }}</td>
-                                <td>{{ data.customer }}</td>
-                                <td>{{ data.jenis }}</td>
+                                <td>{{ data.customer?.nama || '-' }}</td>
                                 <td>{{ data.keterangan }}</td>
-                                <td>{{ data.total }}</td>
+                                <td>{{ formatRupiah(data.total) }}</td>
                                 <td>
-                                    <button class="btn-solid theme-success">Show</button>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <button class="btn-solid theme-success" @click="showNota(data)">
+                                            <i class="bi bi-eye"></i> Show
+                                        </button>
+
+                                        <button class="btn btn-solid theme-danger btn-sm" @click="hapusNota(data)">
+                                            <i class="bi bi-trash"></i> Hapus
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                             <tr>
@@ -73,7 +79,10 @@
 
 <script setup>
 import { ref, onMounted, computed, watch } from "vue";
+import { useRouter } from 'vue-router';
+import Swal from "sweetalert2";
 
+const router = useRouter();
 // Menampung data invoice
 const nota = ref([]);
 
@@ -90,8 +99,9 @@ const cari = computed(() => {
         const pencarian = keyword.value.toLowerCase();
 
         return (
-            String(item.no_nota).toLowerCase().includes(pencarian) ||
-            String(item.customer).toLowerCase().includes(pencarian)
+            String(item.no_nota || '').toLowerCase().includes(pencarian) ||
+            String(item.customer?.nama || '').toLowerCase().includes(pencarian) ||
+            String(item.customer?.customer_id || '').toLowerCase().includes(pencarian)
         );
     });
 });
@@ -137,6 +147,77 @@ const getnota = async () => {
     } catch (error) {
         console.error(error.message);
     }
+};
+
+const showNota = (data) => {
+    router.push({ name: 'detailnota', params: { id: data.id } });
+};
+
+
+
+const hapusNota = async (data) => {
+
+    const konfirmasi = await Swal.fire({
+        title: 'Hapus Invoice?',
+        text: `Apakah kamu yakin ingin menghapus ${data.no_nota}?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#dc3545',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Ya, Hapus',
+        cancelButtonText: 'Batal',
+        reverseButtons: true
+    });
+
+    if (!konfirmasi.isConfirmed) return;
+
+    try {
+        const response = await fetch(
+            `http://localhost:8000/api/kirim/${data.id}`,
+            {
+                method: 'DELETE',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        const hasil = await response.json();
+
+        if (!response.ok || !hasil.success) {
+            throw new Error(hasil.message || 'Gagal menghapus invoice');
+        }
+
+        await Swal.fire({
+            title: 'Berhasil!',
+            text: 'Invoice berhasil dihapus.',
+            icon: 'success',
+            timer: 1500,
+            showConfirmButton: false
+        });
+
+        // Ambil ulang data invoice
+        await getnota();
+
+    } catch (error) {
+        Swal.fire({
+            title: 'Gagal!',
+            text: error.message,
+            icon: 'error'
+        });
+
+        console.error(error);
+    }
+};
+
+
+
+const formatRupiah = (angka) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+    }).format(angka || 0);
 };
 
 // Dijalankan ketika halaman dibuka
