@@ -48,9 +48,14 @@ const router = createRouter({
     },
     {
       path: "/nota/:id",
+      name: "cetaknota",
+      component: () => import("@/views/notaview.vue"),
+    },
+    {
+      path: "/detailnota/:id",
       name: "detailnota",
       component: () => import("@/views/detailnotaview.vue"),
-    }
+    },
 
 
 

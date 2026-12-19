@@ -11,14 +11,14 @@
             </div>
 
             <div class="d-flex gap-2">
-                <button class="btn btn-outline-secondary" @click="$router.back()">
+                <button class="btn btn-solid theme-inverse" @click="$router.back()">
                     <i class="bi bi-arrow-left me-2"></i>
                     Kembali
                 </button>
 
-                <button class="btn btn-primary" @click="cetakNota" :disabled="!invoice || loading">
+                <button class="btn btn-solid theme-accent" @click="cetakNota" :disabled="!invoice || loading">
                     <i class="bi bi-printer me-2"></i>
-                    Cetak Nota
+                    Print
                 </button>
             </div>
         </div>
@@ -201,10 +201,22 @@
 
 <script setup>
 import { ref, computed, onMounted } from "vue";
+import { useRoute } from "vue-router";
+
+const route = useRoute();
 
 const invoice = ref(null);
 const loading = ref(false);
 const errorMessage = ref("");
+
+// Ambil ID dari URL atau sessionStorage
+const notaId =
+    route.params.id ||
+    sessionStorage.getItem("notaId");
+
+if (!notaId) {
+    throw new Error("ID nota tidak ditemukan.");
+}
 
 // MENGAMBIL DATA NOTA
 const getData = async () => {
@@ -499,17 +511,14 @@ onMounted(() => {
 
 @media print {
     @page {
-        size: 5.5in 9.5in;
-        margin: 0.2in;
+        size: A4 portrait;
+        margin: 10mm;
     }
 
-    /* Sembunyikan konten dengan visibility,
-       jangan menggunakan display:none pada parent */
     body.mode-cetak * {
         visibility: hidden !important;
     }
 
-    /* Tampilkan nota */
     body.mode-cetak #nota-cetak,
     body.mode-cetak #nota-cetak * {
         visibility: visible !important;
@@ -519,10 +528,8 @@ onMounted(() => {
         position: absolute !important;
         top: 0 !important;
         left: 0 !important;
-
         display: block !important;
         width: 100% !important;
-
         background: white !important;
         color: black !important;
     }

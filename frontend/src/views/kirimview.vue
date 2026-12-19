@@ -10,15 +10,6 @@
                     <input type="text" placeholder="Carii...." class="form-control" v-model="keyword">
                 </div>
 
-                <div class="filter">
-                    <select name="" id="" class="form-control">
-                        <option value="">Urutkan</option>
-                    </select>
-                </div>
-                <div class="reset">
-                    <button class="btn-solid theme-inverse" type="reset">Reset</button>
-                </div>
-
             </div>
             <!-- table inv -->
             <div class="mt-5">
@@ -48,11 +39,11 @@
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
                                         <button class="btn-solid theme-success" @click="showNota(data)">
-                                            <i class="bi bi-eye"></i> Show
+                                            <i class="bi bi-eye"></i> 
                                         </button>
 
                                         <button class="btn btn-solid theme-danger btn-sm" @click="hapusNota(data)">
-                                            <i class="bi bi-trash"></i> Hapus
+                                            <i class="bi bi-trash"></i> 
                                         </button>
                                     </div>
                                 </td>

@@ -54,16 +54,16 @@
                         </div>
 
 
-                        <div class="mb-3">
+                        <div class="mb-3 mt-5">
                             <label class="form-label fw-semibold">
                                 Keterangan Pembayaran
                             </label>
 
-                            <select class="form-control fw-semibold text-danger" v-model="keterangan">
+                            <select class="form-control fw-semibold text-danger mt-1" v-model="keterangan">
                                 <option value="">Pilih Metode Pembayaran</option>
                                 <option value="CASH">CASH</option>
                                 <option value="TRANSFER">TRANSFER</option>
-                                <option value="TRANSFER / CASH">TRANSFER / CASH</option>
+                                <option value="TRANSFER / CASH">TRANSFER / CASH(DEFAULT)</option>
                                 <option value="BELUM BAYAR">BELUM BAYAR</option>
                             </select>
 
