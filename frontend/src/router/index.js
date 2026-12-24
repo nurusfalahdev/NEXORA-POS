@@ -22,24 +22,24 @@ const router = createRouter({
     {
       path: "/produk",
       name: "produk",
-      component: () => import("@/views/produkview.vue"),
+      component: () => import("@/views/mastrerdata/produkview.vue"),
     },
     {
       path: "/customer",
       name: "customer",
-      component: () => import("@/views/customerview.vue"),
+      component: () => import("@/views/mastrerdata/customerview.vue"),
     },
 
     // KIRIM
     {
       path: "/kirim",
       name: "kirim",
-      component: () => import("@/views/kirimview.vue"),
+      component: () => import("@/views/kirim/kirimview.vue"),
     },
     {
       path: "/kirim/tambah",
       name: "tambahkirim",
-      component: () => import("@/views/tambahkirimview.vue"),
+      component: () => import("@/views/kirim/tambahkirimview.vue"),
     },
     {
       path: "/nota",
@@ -54,17 +54,15 @@ const router = createRouter({
     {
       path: "/detailnota/:id",
       name: "detailnota",
-      component: () => import("@/views/detailnotaview.vue"),
+      component: () => import("@/views/kirim/detailnotaview.vue"),
     },
 
-
-
     // TERJUAL
-    // {
-    //   path: "/terjual",
-    //   name: "terjual",
-    //   component: () => import("@/views/terjualview.vue"),
-    // },
+    {
+      path: "/terjual",
+      name: "terjual",
+      component: () => import("@/views/jual/jualview.vue"),
+    },
     // {
     //   path: "/terjual/tambah",
     //   name: "tambahterjual",

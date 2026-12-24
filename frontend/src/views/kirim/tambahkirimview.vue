@@ -1,8 +1,7 @@
 <template>
-    <div class="container my-4" style="max-width: 960px">
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-4">
-
+    <div class="container-fluid w-100 my-3 px-3 px-lg-4">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body p-3 p-lg-4">
                 <!-- HEADER -->
                 <h1 class="h4 mb-1">📄 Nota / Invoice</h1>
                 <p class="text-secondary small mb-4">
@@ -10,7 +9,8 @@
                 </p>
 
                 <!-- HEADER INVOICE -->
-                <div class="mb-4" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+                <div class="mb-4"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px;">
                     <!-- KOLOM KIRI -->
                     <div class="d-flex flex-column gap-3">
                         <div>

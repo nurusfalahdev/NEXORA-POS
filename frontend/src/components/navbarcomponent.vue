@@ -1,320 +1,452 @@
 <script setup>
-import { RouterLink, useRoute } from 'vue-router';
-import { ref, watch } from 'vue';
+import { RouterLink, useRoute } from 'vue-router'
+import { ref, watch } from 'vue'
 
-const route = useRoute();
+const route = useRoute()
 
+// STATE DROPDOWN
 const masterDropdown = ref(
     route.path.startsWith('/produk') ||
     route.path.startsWith('/customer')
-);
+)
 
-const kirimDropdown = ref(route.path.startsWith('/kirim'));
-const terjualDropdown = ref(route.path.startsWith('/terjual'));
+const kirimDropdown = ref(route.path.startsWith('/kirim'))
+const terjualDropdown = ref(route.path.startsWith('/terjual'))
 
-const sidebarOpen = ref(false);
+// SIDEBAR MOBILE
+const sidebarOpen = ref(false)
 
 const tutupSidebar = () => {
-    sidebarOpen.value = false;
-};
+    sidebarOpen.value = false
+}
 
-// Tutup sidebar ketika berpindah halaman
+// OTOMATIS MEMBUKA MENU AKTIF
 watch(
     () => route.path,
     (path) => {
-        sidebarOpen.value = false;
+        sidebarOpen.value = false
 
         if (path.startsWith('/produk') || path.startsWith('/customer')) {
-            masterDropdown.value = true;
+            masterDropdown.value = true
         }
 
         if (path.startsWith('/kirim')) {
-            kirimDropdown.value = true;
+            kirimDropdown.value = true
         }
 
         if (path.startsWith('/terjual')) {
-            terjualDropdown.value = true;
+            terjualDropdown.value = true
         }
     }
-);
+)
 </script>
 
 <template>
     <!-- NAVBAR MOBILE -->
-    <div class="mobile-navbar d-md-none">
-        <button class="btn btn-dark" @click="sidebarOpen = true" aria-label="Buka menu">
-            <i class="bi bi-list fs-3"></i>
+    <div class="mobile-navbar d-md-none d-flex align-items-center justify-content-between px-3">
+
+        <button class="btn text-white p-0 border-0" @click="sidebarOpen = true" aria-label="Buka menu">
+            <i class="bi bi-list fs-4"></i>
         </button>
 
-        <div class="fw-bold">
+        <div class="d-flex align-items-center gap-2 fw-bold small">
+            <i class="bi bi-shop text-info"></i>
             NEXORA POS
         </div>
 
-        <div class="mobile-logo">
-            <i class="bi bi-shop"></i>
-        </div>
+        <i class="bi bi-circle-fill text-success small"></i>
+
     </div>
 
     <!-- OVERLAY MOBILE -->
     <div v-if="sidebarOpen" class="sidebar-overlay d-md-none" @click="tutupSidebar"></div>
 
     <!-- SIDEBAR -->
-    <aside class="sidebar d-flex flex-column bg-dark text-white p-3" :class="{ 'sidebar-open': sidebarOpen }">
+    <aside class="sidebar d-flex flex-column" :class="{ 'sidebar-open': sidebarOpen }">
 
         <!-- LOGO -->
-        <div class="d-flex align-items-center gap-3 px-2 py-3 mb-4">
-            <div class="bg-primary rounded-3 p-2">
-                <i class="bi bi-shop fs-4"></i>
+        <div class="brand-area d-flex align-items-center gap-2">
+
+            <div class="brand-icon rounded-3 d-flex align-items-center justify-content-center">
+                <i class="bi bi-shop"></i>
             </div>
 
             <div class="flex-grow-1">
-                <h5 class="fw-bold mb-0">NEXORA POS</h5>
-                <small class="text-secondary">Management System</small>
+                <div class="fw-bold text-white">
+                    NEXORA POS
+                </div>
+                <small class="text-secondary">
+                    Management System
+                </small>
             </div>
 
-            <!-- TOMBOL TUTUP MOBILE -->
-            <button class="btn btn-link text-white d-md-none p-1" @click="tutupSidebar">
-                <i class="bi bi-x-lg fs-5"></i>
+            <button class="btn-close d-md-none" @click="tutupSidebar" aria-label="Tutup sidebar">
             </button>
+
         </div>
 
-        <!-- MENU UTAMA -->
-        <div class="text-secondary small fw-bold px-2 mb-3">
-            MENU UTAMA
+        <!-- LABEL MENU -->
+        <div class="text-uppercase fw-bold text-secondary small px-2 mb-2">
+            Menu Utama
         </div>
 
-        <nav class="nav flex-column gap-2">
+        <!-- MENU -->
+        <nav class="d-flex flex-column gap-1">
 
             <!-- DASHBOARD -->
-            <RouterLink to="/dashboard" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-3"
+            <RouterLink to="/dashboard" class="menu-link d-flex align-items-center gap-2 rounded-3"
                 exact-active-class="active">
-                <i class="bi bi-grid-1x2-fill fs-5"></i>
+                <i class="bi bi-grid-1x2-fill"></i>
                 <span>Dashboard</span>
             </RouterLink>
 
             <!-- MASTER DATA -->
             <div>
-                <button type="button"
-                    class="nav-link w-100 d-flex align-items-center gap-3 rounded-3 px-3 py-3 border-0" :class="{
-                        'dropdown-active':
-                            route.path.startsWith('/produk') ||
-                            route.path.startsWith('/customer')
-                    }" @click="masterDropdown = !masterDropdown">
-                    <i class="bi bi-database-fill fs-5"></i>
+
+                <button class="menu-link menu-button d-flex align-items-center gap-2 rounded-3 w-100 border-0" :class="{
+                    'dropdown-active':
+                        route.path.startsWith('/produk') ||
+                        route.path.startsWith('/customer')
+                }" @click="masterDropdown = !masterDropdown">
+                    <i class="bi bi-database-fill"></i>
 
                     <span class="flex-grow-1 text-start">
                         Master Data
                     </span>
 
-                    <i class="bi" :class="masterDropdown ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+                    <i class="bi small" :class="masterDropdown
+                        ? 'bi-chevron-up'
+                        : 'bi-chevron-down'"></i>
                 </button>
 
-                <div v-show="masterDropdown" class="submenu d-flex flex-column gap-1 mt-2 ms-3">
-                    <RouterLink to="/produk" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2"
+                <div v-show="masterDropdown" class="submenu">
+
+                    <RouterLink to="/produk" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
                         <i class="bi bi-box-seam"></i>
                         <span>Data Produk</span>
                     </RouterLink>
 
-                    <RouterLink to="/customer" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2"
+                    <RouterLink to="/customer" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
                         <i class="bi bi-shop-window"></i>
                         <span>Data Customer / Toko</span>
                     </RouterLink>
+
                 </div>
             </div>
 
             <!-- KIRIM -->
             <div>
-                <button type="button"
-                    class="nav-link w-100 d-flex align-items-center gap-3 rounded-3 px-3 py-3 border-0"
-                    :class="{ 'dropdown-active': route.path.startsWith('/kirim') }"
-                    @click="kirimDropdown = !kirimDropdown">
-                    <i class="bi bi-truck fs-5"></i>
+
+                <button class="menu-link menu-button d-flex align-items-center gap-2 rounded-3 w-100 border-0" :class="{
+                    'dropdown-active': route.path.startsWith('/kirim')
+                }" @click="kirimDropdown = !kirimDropdown">
+                    <i class="bi bi-truck"></i>
 
                     <span class="flex-grow-1 text-start">
                         Kirim
                     </span>
 
-                    <i class="bi" :class="kirimDropdown ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+                    <i class="bi small" :class="kirimDropdown
+                        ? 'bi-chevron-up'
+                        : 'bi-chevron-down'"></i>
                 </button>
 
-                <div v-show="kirimDropdown" class="submenu d-flex flex-column gap-1 mt-2 ms-3">
-                    <RouterLink to="/kirim" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2"
+                <div v-show="kirimDropdown" class="submenu">
+
+                    <RouterLink to="/kirim" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
                         <i class="bi bi-table"></i>
                         <span>Data Kirim</span>
                     </RouterLink>
 
-                    <RouterLink to="/kirim/tambah" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2"
+                    <RouterLink to="/kirim/tambah" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
                         <i class="bi bi-plus-circle"></i>
                         <span>Tambah Data Kirim</span>
                     </RouterLink>
+
                 </div>
             </div>
 
             <!-- TERJUAL -->
             <div>
-                <button type="button"
-                    class="nav-link w-100 d-flex align-items-center gap-3 rounded-3 px-3 py-3 border-0"
-                    :class="{ 'dropdown-active': route.path.startsWith('/terjual') }"
-                    @click="terjualDropdown = !terjualDropdown">
-                    <i class="bi bi-cart-check fs-5"></i>
+
+                <button class="menu-link menu-button d-flex align-items-center gap-2 rounded-3 w-100 border-0" :class="{
+                    'dropdown-active': route.path.startsWith('/terjual')
+                }" @click="terjualDropdown = !terjualDropdown">
+                    <i class="bi bi-cart-check-fill"></i>
 
                     <span class="flex-grow-1 text-start">
                         Terjual
                     </span>
 
-                    <i class="bi" :class="terjualDropdown ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+                    <i class="bi small" :class="terjualDropdown
+                        ? 'bi-chevron-up'
+                        : 'bi-chevron-down'"></i>
                 </button>
 
-                <div v-show="terjualDropdown" class="submenu d-flex flex-column gap-1 mt-2 ms-3">
-                    <RouterLink to="/terjual" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2"
+                <div v-show="terjualDropdown" class="submenu">
+
+                    <RouterLink to="/terjual" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
                         <i class="bi bi-table"></i>
                         <span>Data Terjual</span>
                     </RouterLink>
 
-                    <RouterLink to="/terjual/tambah"
-                        class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2"
+                    <RouterLink to="/terjual/tambah" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
                         <i class="bi bi-plus-circle"></i>
                         <span>Tambah Data Terjual</span>
                     </RouterLink>
+
                 </div>
             </div>
 
         </nav>
 
-        <div class="flex-grow-1"></div>
+        <!-- BAGIAN BAWAH -->
+        <div class="mt-auto">
 
-        <!-- HELP -->
-        <div class="d-flex align-items-center gap-3 bg-secondary bg-opacity-25 rounded-3 p-3 mb-3">
-            <i class="bi bi-headset fs-4 text-info"></i>
+            <!-- PROFILE -->
+            <div class="profile-area d-flex align-items-center gap-2 pt-3">
 
-            <div>
-                <div class="fw-semibold small">
-                    Butuh bantuan?
+                <div class="profile-avatar rounded-circle d-flex align-items-center justify-content-center fw-bold">
+                    AD
                 </div>
 
-                <small class="text-secondary">
-                    Hubungi administrator
-                </small>
-            </div>
-        </div>
+                <div class="flex-grow-1">
+                    <div class="small fw-semibold text-white">
+                        Administrator
+                    </div>
 
-        <!-- PROFILE -->
-        <div class="border-top border-secondary pt-3 d-flex align-items-center gap-3">
-            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
-                style="width: 40px; height: 40px; flex-shrink: 0;">
-                AD
-            </div>
-
-            <div class="flex-grow-1">
-                <div class="fw-semibold small">
-                    Administrator
+                    <small class="text-secondary">
+                        Super Admin
+                    </small>
                 </div>
 
-                <small class="text-secondary">
-                    Super Admin
-                </small>
+                <button class="btn text-secondary p-1" title="Logout" aria-label="Logout">
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
+
             </div>
 
-            <button class="btn btn-link text-secondary p-1" title="Logout" aria-label="Logout">
-                <i class="bi bi-box-arrow-right fs-5"></i>
-            </button>
         </div>
 
     </aside>
 </template>
 
 <style scoped>
-/* SIDEBAR DESKTOP */
+/* SIDEBAR */
 .sidebar {
-    width: 260px;
-    flex-shrink: 0;
-    min-height: 100vh;
+    width: 254px;
     height: 100vh;
+    min-height: 100vh;
+
     position: sticky;
     top: 0;
+
+    padding: 16px 13px;
+
+    background: linear-gradient(180deg,
+            #102448 0%,
+            #0b1b38 100%);
+
+    color: white;
+
     overflow-y: auto;
+    overflow-x: hidden;
+
     z-index: 1000;
+    flex-shrink: 0;
+
+    scrollbar-width: thin;
+    scrollbar-color: #344c73 transparent;
 }
 
-.nav-link {
-    color: #adb5bd;
+/* LOGO */
+.brand-area {
+    padding: 8px 8px 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+
     font-size: 14px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+
+    background: linear-gradient(135deg, #1684ff, #0753d9);
+
+    color: white;
+    font-size: 20px;
+
+    box-shadow: 0 5px 15px rgba(0, 105, 255, .3);
+}
+
+/* MENU */
+.menu-link {
+    padding: 10px 11px;
+
+    color: #d1dced;
+    background: transparent;
+
+    font-size: 12px;
     font-weight: 500;
-    transition: all .2s ease;
+
     text-decoration: none;
+
+    transition: .2s;
 }
 
-.nav-link:hover {
-    background-color: #343a40;
-    color: white;
-    transform: translateX(3px);
+.menu-link>i:first-child {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
 }
 
-.nav-link.active {
-    background-color: #5d5fe5;
-    color: white;
-    box-shadow: 0 4px 12px rgba(93, 95, 229, .2);
-}
-
-.nav-link.active:hover {
-    background-color: #7475f5;
-}
-
-.dropdown-active {
-    background-color: #343a40;
+.menu-link:hover {
+    background: rgba(255, 255, 255, .09);
     color: white;
 }
 
+.menu-link.active {
+    background: linear-gradient(100deg, #1477f8, #0756d5);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 91, 255, .25);
+}
+
+.menu-button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.menu-button.dropdown-active {
+    background: rgba(37, 108, 210, .22);
+    color: white;
+}
+
+/* SUBMENU */
 .submenu {
-    border-left: 2px solid #495057;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    margin: 5px 0 7px 12px;
     padding-left: 10px;
+
+    border-left: 2px solid rgba(116, 156, 217, .35);
 }
 
-.submenu .nav-link {
+.submenu-link {
+    padding: 8px 10px;
+
+    color: #b7c7e0;
+    font-size: 11px;
+
+    text-decoration: none;
+
+    transition: .2s;
+}
+
+.submenu-link i {
     font-size: 13px;
 }
 
-.submenu .nav-link:hover {
-    background-color: #343a40;
+.submenu-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, .08);
+}
+
+.submenu-link.active {
+    background: linear-gradient(100deg, #176fe9, #0753c5);
     color: white;
 }
 
-.nav-link:focus-visible {
-    outline: 2px solid #a5b4fc;
-    outline-offset: 3px;
+/* BANTUAN */
+.help-card {
+    background: rgba(61, 108, 183, .22);
+    border: 1px solid rgba(255, 255, 255, .07);
 }
 
-/* NAVBAR MOBILE */
+.help-icon {
+    width: 35px;
+    height: 35px;
+
+    background: rgba(255, 255, 255, .09);
+    color: #b8d6ff;
+
+    font-size: 18px;
+}
+
+/* PROFILE */
+.profile-area {
+    border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: linear-gradient(135deg, #1686ff, #0755d6);
+
+    color: white;
+    font-size: 12px;
+}
+
+/* MOBILE NAVBAR */
 .mobile-navbar {
     display: none;
+    height: 55px;
+    width: 100%;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1040;
+
+    background: #102448;
+    color: white;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .15);
 }
 
+/* OVERLAY */
 .sidebar-overlay {
-    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, .55);
+    z-index: 1050;
 }
 
-/* MODE HP */
+/* RESPONSIVE */
 @media (max-width: 767.98px) {
-    .main>aside {
-        position: fixed !important;
-        top: 0;
-        left: 0;
-        width: 280px !important;
-        height: 100dvh;
-        z-index: 1050;
-        transition: transform 0.3s ease;
+
+    .mobile-navbar {
+        display: flex;
     }
 
-    .main>main {
-        width: 100%;
-        min-width: 0;
-        margin-left: 0;
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 260px;
+        height: 100dvh;
+        min-height: 100dvh;
+
+        z-index: 1051;
+
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
     }
 }
 </style>
