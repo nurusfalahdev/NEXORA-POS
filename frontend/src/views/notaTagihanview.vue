@@ -1,17 +1,17 @@
 <template>
-    <div class="container-fluid py-4 ">
+    <div class="container-fluid py-4">
 
         <!-- HEADER HALAMAN -->
         <div class="d-flex justify-content-between align-items-center mb-4 no-print">
             <div>
-                <h4 class="fw-bold mb-1">Nota / Invoice</h4>
+                <h4 class="fw-bold mb-1">Nota Tagihan</h4>
                 <p class="text-secondary mb-0 small">
                     Pratinjau nota transaksi
                 </p>
             </div>
 
             <div class="d-flex gap-2">
-                <button class="btn btn-solid theme-inverse" @click="$router.back()">
+                <button class="btn btn-solid theme-inverse" @click="router.back()">
                     <i class="bi bi-arrow-left me-2"></i>
                     Kembali
                 </button>
@@ -26,7 +26,7 @@
         <!-- LOADING -->
         <div v-if="loading" class="text-center py-5">
             <div class="spinner-border text-primary"></div>
-            <p class="text-secondary mt-2">Memuat data nota...</p>
+            <p class="text-secondary mt-2">Memuat data tagihan...</p>
         </div>
 
         <!-- NOTA -->
@@ -40,11 +40,11 @@
                         <div class="fw-bold">NOTA / INVOICE</div>
 
                         <div class="text-muted small mt-2">
-                            Alamat: {{ namaToko }}
+                            Alamat: {{ namaPelanggan }}
                         </div>
 
                         <div class="text-muted small">
-                            Telepon: {{ teleponToko }}
+                            Telepon: {{ teleponPelanggan }}
                         </div>
                     </div>
 
@@ -74,17 +74,17 @@
                     <div class="fw-bold mb-1">Kepada Yth.</div>
 
                     <div class="fs-6 fw-bold">
-                        {{ namaToko }}
+                        {{ namaPelanggan }}
                     </div>
 
-                    <div v-if="alamatPelanggan">
-                        {{ alamatPelanggan }}
-                    </div>
+                    <div>{{ alamatPelanggan }}</div>
+
+                    <div>{{ teleponPelanggan }}</div>
                 </div>
 
                 <!-- TABEL BARANG -->
-                <div class="table-responsive text-center">
-                    <table class="table  nota-table mb-0">
+                <div class="tabel">
+                    <table class="table text-ceter nota-table mb-0">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -101,23 +101,25 @@
                                     {{ index + 1 }}
                                 </td>
 
-                                <td>{{ barang.nama || "-" }}</td>
+                                <td class="text-center">
+                                    {{ barang.nama || "-" }}
+                                </td>
 
                                 <td class="text-center">
                                     {{ barang.qty }}
                                 </td>
 
-                                <td class="text-end">
+                                <td class="text-center">
                                     {{ formatRupiah(barang.harga) }}
                                 </td>
 
-                                <td class="text-end">
+                                <td class="text-center">
                                     {{ formatRupiah(barang.subtotal) }}
                                 </td>
                             </tr>
 
                             <tr v-if="daftarBarang.length === 0">
-                                <td colspan="6" class="text-center py-3">
+                                <td colspan="5" class="text-center py-3">
                                     Tidak ada detail barang.
                                 </td>
                             </tr>
@@ -131,17 +133,19 @@
                         <div class="fw-bold mb-1">Keterangan:</div>
 
                         <div class="keterangan">
-                            <!-- {{ invoice.keterangan || "-" }} -->
+                            <p class="mb-1">
+                                {{ invoice.keterangan || "-" }}
+                            </p>
 
-                            <div class="text" v-if="grandTotal > 1000000">
-                                <p>KIRIM KE REKENING BERIKUT</p>
-                                <p>6965229438 (BCA, Frendy Setiawan)</p>
-                            </div>
-                            <div class="text" v-else-if="grandTotal < 1000000">
-                                <p>CASH / KIRIM KE REKENING BERIKUT</p>
+                            <div v-if="grandTotal >= 1000000">
+                                <p class="mb-1">KIRIM KE REKENING BERIKUT</p>
                                 <p>6965229438 (BCA, Frendy Setiawan)</p>
                             </div>
 
+                            <div v-else>
+                                <p class="mb-1">CASH / KIRIM KE REKENING BERIKUT</p>
+                                <p>6965229438 (BCA, Frendy Setiawan)</p>
+                            </div>
                         </div>
                     </div>
 
@@ -189,11 +193,10 @@
             </div>
         </div>
 
-        <!-- JIKA DATA TIDAK DITEMUKAN -->
+        <!-- DATA TIDAK DITEMUKAN -->
         <div v-else class="alert alert-warning">
             <i class="bi bi-exclamation-triangle me-2"></i>
-            Data nota tidak ditemukan.
-            Silakan buat invoice terlebih dahulu.
+            {{ errorMessage || "Data tagihan tidak ditemukan." }}
         </div>
 
     </div>
@@ -201,98 +204,102 @@
 
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 const route = useRoute();
+const router = useRouter();
+
+const API_URL = "http://localhost:8000/api";
 
 const invoice = ref(null);
 const loading = ref(false);
 const errorMessage = ref("");
 
-// Ambil ID dari URL atau sessionStorage
-const notaId =
-    route.params.id ||
-    sessionStorage.getItem("notaId");
+// ID TAGIHAN
+const tagihanId = computed(() => {
+    return route.params.id || sessionStorage.getItem("tagihanId");
+});
 
-if (!notaId) {
-    throw new Error("ID nota tidak ditemukan.");
-}
-
-// MENGAMBIL DATA NOTA
+// MENGAMBIL DATA TAGIHAN
 const getData = async () => {
     try {
         loading.value = true;
         errorMessage.value = "";
         invoice.value = null;
 
-        // Ambil ID nota
-        const notaId = sessionStorage.getItem("notaId");
-
-        if (!notaId) {
-            throw new Error(
-                "ID nota tidak ditemukan. Silakan buat invoice kembali."
-            );
+        if (!tagihanId.value) {
+            throw new Error("ID tagihan tidak ditemukan.");
         }
 
-        // Ambil data dari API
         const response = await fetch(
-            `http://localhost:8000/api/nota-items/${notaId}`
+            `${API_URL}/penjualan-items/${tagihanId.value}`,
+            {
+                headers: {
+                    Accept: "application/json"
+                }
+            }
         );
 
         const hasil = await response.json();
 
         if (!response.ok || !hasil.success) {
             throw new Error(
-                hasil.message || "Gagal mengambil data nota."
+                hasil.message || "Gagal mengambil data tagihan."
             );
         }
 
-        // Header dan detail nota
-        const nota = hasil.data.nota;
+        const tagihan = hasil.data.tagihan;
         const items = hasil.data.items;
 
-        if (!nota) {
-            throw new Error("Informasi nota tidak ditemukan.");
+        if (!tagihan) {
+            throw new Error("Informasi tagihan tidak ditemukan.");
         }
 
-        if (!Array.isArray(items) || items.length === 0) {
-            throw new Error("Detail barang nota masih kosong.");
+        if (!Array.isArray(items)) {
+            throw new Error("Format detail barang tidak sesuai.");
         }
 
-        // Susun data untuk ditampilkan
+        // SUSUN DATA TAGIHAN
         invoice.value = {
-            id: nota.id,
-            no_nota: nota.no_nota,
-            tanggal: nota.tanggal,
-            keterangan: nota.keterangan,
+            id: tagihan.id,
+            no_nota: tagihan.no_nota,
+            tanggal: tagihan.tanggal,
+            keterangan: tagihan.keterangan,
+            total: Number(tagihan.total) || 0,
 
-            namaToko:
-                nota.customer?.nama_toko ||
-                nota.customer?.nama ||
-                "-",
+            customer: {
+                nama:
+                    tagihan.customer?.nama ||
+                    tagihan.customer?.nama_toko ||
+                    "-",
 
-            teleponToko:
-                nota.customer?.no_tlp ||
-                nota.customer?.no ||
-                nota.customer?.telepon ||
-                "-",
+                alamat: tagihan.customer?.alamat || "",
 
-            alamatPelanggan:
-                nota.customer?.alamat || "",
+                telepon:
+                    tagihan.customer?.no_tlp ||
+                    tagihan.customer?.no ||
+                    tagihan.customer?.telepon ||
+                    "-"
+            },
 
             barang: items.map(item => ({
                 kode: item.kode || item.product?.kode || "-",
-                nama: item.product?.nama || "-",
-                qty: Number(item.qty) || 0,
-                harga: Number(item.harga) || 0,
-                subtotal: Number(item.subtotal) || 0
-            })),
 
-            total: Number(nota.total) || 0
+                nama:
+                    item.product?.nama ||
+                    item.nama ||
+                    "-",
+
+                qty: Number(item.qty) || 0,
+
+                harga: Number(item.harga) || 0,
+
+                subtotal: Number(item.subtotal) || 0
+            }))
         };
 
     } catch (error) {
-        console.error("Gagal mengambil nota:", error);
+        console.error("Gagal mengambil tagihan:", error);
         errorMessage.value = error.message;
 
     } finally {
@@ -300,26 +307,28 @@ const getData = async () => {
     }
 };
 
-
 // INFORMASI NOTA
-
-
 const nomorNota = computed(() => {
     return invoice.value?.no_nota || "-";
 });
 
-const namaToko = computed(() => {
-    return invoice.value?.namaToko || "-";
+const namaPelanggan = computed(() => {
+    return invoice.value?.customer?.nama || "-";
 });
 
 const alamatPelanggan = computed(() => {
-    return invoice.value?.alamatPelanggan || "";
+    return invoice.value?.customer?.alamat || "";
 });
 
-const teleponToko = computed(() => {
-    return invoice.value?.teleponToko || "";
+const teleponPelanggan = computed(() => {
+    return invoice.value?.customer?.telepon || "";
 });
 
+// INFORMASI TOKO
+const alamatToko = ref("");
+const teleponToko = ref("");
+
+// TANGGAL NOTA
 const tanggalNota = computed(() => {
     const tanggal = invoice.value?.tanggal;
 
@@ -339,30 +348,28 @@ const tanggalNota = computed(() => {
     });
 });
 
-
 // DETAIL BARANG
-
-
 const daftarBarang = computed(() => {
     return invoice.value?.barang || [];
 });
 
-// Total jumlah barang
+// TOTAL ITEM
 const totalItem = computed(() => {
     return daftarBarang.value.reduce((total, barang) => {
         return total + barang.qty;
     }, 0);
 });
 
-// Grand total
+// GRAND TOTAL
 const grandTotal = computed(() => {
     if (!invoice.value) return 0;
 
-    return daftarBarang.value.reduce((total, barang) => {
-        return total + barang.subtotal;
-    }, 0);
+    // Gunakan total dari database jika tersedia.
+    return Number(invoice.value.total) ||
+        daftarBarang.value.reduce((total, barang) => {
+            return total + barang.subtotal;
+        }, 0);
 });
-
 
 // FORMAT RUPIAH
 const formatRupiah = (angka) => {
@@ -382,10 +389,8 @@ const cetakNota = () => {
         return;
     }
 
-    // Aktifkan mode cetak
     document.body.classList.add("mode-cetak");
 
-    // Hapus mode cetak setelah dialog print selesai
     window.addEventListener(
         "afterprint",
         () => {
@@ -394,25 +399,17 @@ const cetakNota = () => {
         { once: true }
     );
 
-    // Buka preview cetak
     window.print();
 };
 
-
 // SAAT HALAMAN DIBUKA
-
-
 onMounted(() => {
     getData();
 });
 </script>
 
-
 <style>
-/* ==============================
-   TAMPILAN LAYAR
-============================== */
-
+/* TAMPILAN LAYAR */
 .nota-wrapper {
     max-width: 1050px;
     margin: auto;
@@ -462,43 +459,35 @@ onMounted(() => {
     border: none !important;
 }
 
-/* Header tabel */
 .nota-table thead {
     border-top: 1px dashed #000;
     border-bottom: 1px dashed #000;
 }
 
-/* Judul kolom */
 .nota-table th {
     text-align: center;
     vertical-align: middle;
     font-weight: 700;
     white-space: nowrap;
-
     border: none !important;
     padding: 6px 4px;
     background: transparent !important;
 }
 
-/* Isi tabel */
 .nota-table td {
     vertical-align: middle;
     padding: 5px 4px;
-
     border: none !important;
 }
 
-/* Garis pemisah setiap barang */
 .nota-table tbody tr {
     border-bottom: 1px dashed #000;
 }
 
-/* Hilangkan garis bawah pada baris terakhir */
 .nota-table tbody tr:last-child {
     border-bottom: none;
 }
 
-/* Garis pemisah bagian total */
 .nota-total {
     width: 100%;
     border-collapse: collapse;
@@ -509,6 +498,25 @@ onMounted(() => {
     border: none !important;
 }
 
+.grand-total {
+    font-weight: bold;
+    border-top: 1px dashed #000;
+}
+
+.tanda-tangan {
+    margin-top: 45px;
+}
+
+.tt-space {
+    height: 65px;
+}
+
+.nota-footer {
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+/* CETAK */
 @media print {
     @page {
         size: A4 portrait;

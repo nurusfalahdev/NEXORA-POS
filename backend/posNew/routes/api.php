@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\Datanotacontroller;
+use App\Http\Controllers\DatatagihanController;
 use App\Http\Controllers\Notacontroller;
 use App\Http\Controllers\Productscontroller;
+use App\Http\Controllers\TagihanController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -28,13 +30,20 @@ Route::post('/customer', [CustomerController::class, 'store']);
 Route::put('/customer/{id}', [CustomerController::class, 'update']);
 Route::delete('/customer/{id}', [CustomerController::class, 'destroy']);
 
-// kirim
+// pengiriman
 Route::get('/kirim', [Notacontroller::class, 'index']);
 Route::post('/kirim', [Notacontroller::class, 'store']);
 Route::delete('/kirim/{id}', [Notacontroller::class, 'destroy']);
 Route::put('/kirim/{id}', [Notacontroller::class, 'update']);
 
-
 // data nota
 Route::get('/nota-items', [Datanotacontroller::class, 'index']);
 Route::get('/nota-items/{id}', [Datanotacontroller::class, 'show']);
+
+
+// penjualan
+Route::get('/penjualan', [TagihanController::class, 'index']);
+Route::post('/penjualan', [TagihanController::class, 'store']);
+
+// nota penjualan
+Route::get('/penjualan-items/{id}', [DatatagihanController::class, 'show']);

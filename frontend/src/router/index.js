@@ -6,12 +6,13 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
+    // REDIRECT
     {
       path: "/",
       redirect: "/dashboard",
     },
 
-    // Dashboard
+    // DASHBOARD
     {
       path: "/dashboard",
       name: "dashboard",
@@ -29,8 +30,7 @@ const router = createRouter({
       name: "customer",
       component: () => import("@/views/mastrerdata/customerview.vue"),
     },
-
-    // KIRIM
+    // PENGIRIMAN
     {
       path: "/kirim",
       name: "kirim",
@@ -41,23 +41,26 @@ const router = createRouter({
       name: "tambahkirim",
       component: () => import("@/views/kirim/tambahkirimview.vue"),
     },
+
+    // NOTA KIRIM
     {
       path: "/nota",
-      name: "nota",
+      name: "notaKirim",
       component: () => import("@/views/notaview.vue"),
     },
     {
       path: "/nota/:id",
-      name: "cetaknota",
+      name: "cetakNotaKirim",
       component: () => import("@/views/notaview.vue"),
     },
     {
       path: "/detailnota/:id",
-      name: "detailnota",
+      name: "detailNotaKirim",
       component: () => import("@/views/kirim/detailnotaview.vue"),
     },
 
-    // TERJUAL
+
+    // PENJUALAN
     {
       path: "/terjual",
       name: "terjual",
@@ -68,9 +71,11 @@ const router = createRouter({
       name: "tambahterjual",
       component: () => import("@/views/jual/formPenjualanview.vue"),
     },
+
+    // NOTA TAGIHAN / PENJUALAN
     {
       path: "/notaTagihan",
-      name: "nota",
+      name: "notaTagihan",
       component: () => import("@/views/notaTagihanview.vue"),
     },
   ],

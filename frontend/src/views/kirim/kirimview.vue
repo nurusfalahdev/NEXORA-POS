@@ -141,7 +141,7 @@ const getnota = async () => {
 };
 
 const showNota = (data) => {
-    router.push({ name: 'detailnota', params: { id: data.id } });
+    router.push({ name: 'detailNotaKirim', params: { id: data.id } });
 };
 
 

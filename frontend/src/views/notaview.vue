@@ -219,24 +219,33 @@ if (!notaId) {
 }
 
 // MENGAMBIL DATA NOTA
+
+
 const getData = async () => {
     try {
         loading.value = true;
         errorMessage.value = "";
         invoice.value = null;
 
-        // Ambil ID nota
-        const notaId = sessionStorage.getItem("notaId");
+        // Ambil ID dari URL atau sessionStorage
+        const idNota =
+            route.params.id ||
+            sessionStorage.getItem("notaId");
 
-        if (!notaId) {
+        if (!idNota) {
             throw new Error(
-                "ID nota tidak ditemukan. Silakan buat invoice kembali."
+                "ID nota tidak ditemukan. Silakan pilih data nota terlebih dahulu."
             );
         }
 
         // Ambil data dari API
         const response = await fetch(
-            `http://localhost:8000/api/nota-items/${notaId}`
+            `http://localhost:8000/api/nota-items/${idNota}`,
+            {
+                headers: {
+                    Accept: "application/json"
+                }
+            }
         );
 
         const hasil = await response.json();
@@ -247,7 +256,6 @@ const getData = async () => {
             );
         }
 
-        // Header dan detail nota
         const nota = hasil.data.nota;
         const items = hasil.data.items;
 
@@ -255,11 +263,11 @@ const getData = async () => {
             throw new Error("Informasi nota tidak ditemukan.");
         }
 
-        if (!Array.isArray(items) || items.length === 0) {
-            throw new Error("Detail barang nota masih kosong.");
+        if (!Array.isArray(items)) {
+            throw new Error("Format detail barang tidak sesuai.");
         }
 
-        // Susun data untuk ditampilkan
+        // Susun data nota
         invoice.value = {
             id: nota.id,
             no_nota: nota.no_nota,
@@ -282,9 +290,13 @@ const getData = async () => {
 
             barang: items.map(item => ({
                 kode: item.kode || item.product?.kode || "-",
+
                 nama: item.product?.nama || "-",
+
                 qty: Number(item.qty) || 0,
+
                 harga: Number(item.harga) || 0,
+
                 subtotal: Number(item.subtotal) || 0
             })),
 
@@ -299,6 +311,8 @@ const getData = async () => {
         loading.value = false;
     }
 };
+
+
 
 
 // INFORMASI NOTA

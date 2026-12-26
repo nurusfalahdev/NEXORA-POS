@@ -13,133 +13,88 @@ use Illuminate\Support\Facades\DB;
 
 class TagihanController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $customers = Customer::all();
-        $produks   = Products::all();
-
-        $produk = Tagihan::with('customer')->get();
-
-        $nomor = (new Tagihan)->nomor();
-
-
-        return view('tagihan.index', compact(
-            'produk',
-            'customers',
-            'produks',
-            'nomor',
-        ));
+        $data = Tagihan::with('customer')->get();
+        return response()->json([
+            'success' => true,
+            'message' => 'Data penjualan berhasil diambil',
+            'data' => $data
+        ], 200);
     }
 
-    public function store(Request $request)
+    public function store(Request $req)
     {
-        DB::beginTransaction();
-
-        try {
-
-            $nota = Tagihan::create([
-                'no_nota'     => Tagihan::nomor(),
-                'tanggal'     => $request->tanggal,
-                'customer_id' => $request->customer_id,
-                'keterangan'  => $request->keterangan,
-                'total'       => $request->total,
-            ]);
-
-            foreach ($request->items as $item) {
-                Tagihan_items::create([
-                    'tagihan_id'=> $nota->id, // FIX
-                    'product_id'=> $item['product_id'],
-                    'kode'      => $item['kode'],
-                    'qty'       => $item['qty'],
-                    'harga'     => $item['harga'],
-                    'subtotal'  => $item['subtotal'],
-                ]);
-            }
-
-            DB::commit();
-            toast()->success('Tagihan berhasil di disimpan');
-            return redirect()->route('tagihan.index');
-        } catch (\Exception $e) {
-
-            DB::rollBack();
-
-            return redirect()->back()->with('error', $e->getMessage());
-        }
-    }
-
-
-
-    public function update(Request $request, $id)
-    {
-        $nota = Tagihan::findOrFail($id);
-
-        $nota->update([
-            'tanggal'     => $request->tanggal,
-            'customer_id' => $request->customer_id,
-            'keterangan'  => $request->keterangan,
-            'total'       => $request->total,
+        $req->validate([
+            'no_nota' => 'required|string',
+            'tanggal' => 'required|date',
+            'customer_id' => 'required|integer|exists:customer,id',
+            'keterangan' => 'required|string',
+            'total' => 'required|numeric',
+            'items' => 'required|array|min:1',
+            'items.*.product_id' => 'required|integer',
+            'items.*.qty' => 'required|integer|min:1',
         ]);
 
-        $savedItemIds = [];
+        try {
+            $tagihan = DB::transaction(function () use ($req) {
 
-        foreach ($request->items as $item) {
-
-            if (!empty($item['id'])) {
-
-                $notaItem = Tagihan_items::find($item['id']);
-
-                if ($notaItem) {
-
-                    $notaItem->update([
-                        'product_id' => $item['product_id'],
-                        'kode'       => $item['kode'],
-                        'qty'        => $item['qty'],
-                        'harga'      => $item['harga'],
-                        'subtotal'   => $item['subtotal'],
-                    ]);
-
-                    $savedItemIds[] = $notaItem->id;
-                }
-            } else {
-
-                $newItem = $nota->tagihan_items()->create([
-                    'product_id' => $item['product_id'],
-                    'kode'       => $item['kode'],
-                    'qty'        => $item['qty'],
-                    'harga'      => $item['harga'],
-                    'subtotal'   => $item['subtotal'],
+                $tagihan = Tagihan::create([
+                    'no_nota' => $req->no_nota,
+                    'tanggal' => $req->tanggal,
+                    'customer_id' => $req->customer_id,
+                    'keterangan' => $req->keterangan,
+                    'total' => 0,
                 ]);
 
-                $savedItemIds[] = $newItem->id;
-            }
+                $total = 0;
+
+                foreach ($req->items as $item) {
+
+                    $produk = Products::findOrFail($item['product_id']);
+
+                    // Ambil harga langsung dari tabel products
+                    $harga = (float) DB::table('products')
+                        ->where('id', $item['product_id'])
+                        ->value('harga');
+
+                    $qty = (int) $item['qty'];
+
+                    // Hitung subtotal
+                    $subtotal = $harga * $qty;
+
+                    Tagihan_items::create([
+                        'tagihan_id' => $tagihan->id,
+                        'product_id' => $produk->id,
+                        'kode' => $produk->kode,
+                        'qty' => $qty,
+                        'harga' => $harga,
+                        'subtotal' => $subtotal,
+                    ]);
+
+                    $total += $subtotal;
+                }
+
+                // Simpan total akhir
+                $tagihan->update([
+                    'total' => $total,
+                ]);
+
+                return $tagihan;
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Tagihan berhasil disimpan',
+                'data' => $tagihan,
+            ], 201);
+        } catch (\Throwable $th) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal menyimpan tagihan',
+                'error' => $th->getMessage(),
+            ], 500);
         }
-
-        $nota->tagihan_items()
-            ->whereNotIn('id', $savedItemIds)
-            ->delete();
-
-        toast()->success('Data berhasil di Update');
-        return redirect()
-            ->route('tagihan.index');
-    }
-
-    public function destroy(String $id)
-    {
-        $tagihan = Tagihan::findOrFail($id);
-
-        $tagihan->tagihan_items()->delete();
-        $tagihan->delete();
-
-        toast()->success('Data berhasil dihapus');
-
-        return redirect()->route('tagihan.index');
-    }
-
-
-    public function print($id)
-    {
-        $print = Tagihan::with(['customer', 'tagihan_items.product'])->findOrFail($id);
-
-        return view('Print-tagihan', compact('print'));
     }
 }
