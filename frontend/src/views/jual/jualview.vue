@@ -1,15 +1,31 @@
 <template>
     <div class="container">
-        <h2 style="font-family: 'Poppins', 'Times New Roman', Times, serif; font-weight: 600; margin-bottom: 20px;">
-            <i style="color: #007bff;" class="bi bi-file-bar-graph"></i>
-            Penjualan
-        </h2>
-        <p>Ini adalah halaman penjualan.</p>
+        <div class="d-flex align-items-center gap-3 mb-4">
+
+            <!-- ICON -->
+            <div class="d-flex align-items-center justify-content-center 
+                bg-primary rounded-circle  flex-shrink-0"
+                style="width: 65px; height: 65px; font-size: 30px; color: white;">
+                <i class="bi bi-file-bar-graph"></i>
+            </div>
+
+            <!-- TEXT -->
+            <div>
+                <h2 class="fw-bold mb-1" style="font-family: 'Poppins', 'Times New Roman', serif;">
+                    Penjualan
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Kelola data penjualan dan cetak nota
+                </p>
+            </div>
+
+        </div>
 
         <!-- filter -->
         <div class="row bg-white p-3 rounded shadow-sm">
             <div class="col-12">
-                <div class="d-flex flex-wrap align-items-end gap-3">
+                <div class="d-flex flex-wrap align-items-center gap-2">
 
                     <!-- SEARCH -->
                     <div class="position-relative flex-grow-1" style="min-width: 200px;">
@@ -17,33 +33,47 @@
                         <input type="text" class="form-control input-with-icon" placeholder="Cari penjualan...">
                     </div>
 
-                    <!-- TANGGAL AWAL -->
-                    <div class="position-relative" style="min-width: 170px;">
-                        <i class="bi bi-calendar-event input-icon"></i>
-                        <input type="date" class="form-control input-with-icon" id="start-date">
-                    </div>
+                    <!-- DATE RANGE PICKER -->
+                    <button type="button"
+                        class="btn-outline theme-secondary d-flex align-items-center gap-2 justify-content-start px-3"
+                        style="width: 280px; min-height: 38px;" id="datepicker4"
+                        aria-labelledby="datepicker4Label datepicker4Value" data-bs-locale="id-ID"
+                        data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'
+                        data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged"
+                        data-bs-selected-dates='[]'>
 
-                    <!-- SAMPAI -->
-                    <div class="pb-2 text-secondary fw-semibold">
-                        Sampai
-                    </div>
+                        <span class="visually-hidden" id="datepicker4Label">
+                            Rentang tanggal
+                        </span>
 
-                    <!-- TANGGAL AKHIR -->
-                    <div class="position-relative" style="min-width: 170px;">
-                        <i class="bi bi-calendar-check input-icon"></i>
-                        <input type="date" class="form-control input-with-icon" id="end-date">
-                    </div>
+                        <i class="bi bi-calendar-week"></i>
+
+                        <span id="datepicker4Value" data-bs-datepicker-display
+                            data-bs-datepicker-end-placeholder="DD/MM/YYYY">
+                            DD/MM/YYYY – DD/MM/YYYY
+                        </span>
+                    </button>
 
                     <!-- FILTER -->
-                    <div class="position-relative" style="min-width: 170px;">
-
+                    <div class="position-relative" style="width: 160px;">
                         <i class="bi bi-funnel input-icon"></i>
-                        <select class="form-control input-with-icon">
+
+                        <select class="form-control input-with-icon" aria-label="Filter keterangan">
                             <option selected value="">Keterangan</option>
-                            <option value="customer">Customer</option>
-                            <option value="keterangan">Keterangan</option>
+                            <option value="customer">Terbayar Cash</option>
+                            <option value="customer">Terbayar Transfer</option>
+                            <option value="keterangan">Panding</option>
                         </select>
                     </div>
+
+                    <!-- RESET -->
+                    <button type="button"
+                        class="btn-solid theme-primary d-flex align-items-center justify-content-center gap-1 px-3 text-nowrap"
+                        style="min-height: 38px;">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Reset
+                    </button>
 
                 </div>
 
@@ -74,12 +104,9 @@
                                 <i class="bi bi-cash-coin"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <small>Total Penjualan</small>
+                                <small>Stautus Terbayar</small>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <h5 class="fw-bold mb-0">Rp 3.750.000</h5>
-                                    <small class="growth">
-                                        <i class="bi bi-arrow-up"></i> +18%
-                                    </small>
+                                    <h5 class="fw-bold mb-0">1 Pelanggan</h5>
                                 </div>
                             </div>
                         </div>
@@ -92,8 +119,8 @@
                                 <i class="bi bi-receipt"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <small>Rata-rata Transaksi</small>
-                                <h5 class="fw-bold mb-0">Rp 250.000</h5>
+                                <small>Status Panding</small>
+                                <h5 class="fw-bold mb-0">1 Pelanggan</h5>
                             </div>
                         </div>
                     </div>
@@ -115,59 +142,135 @@
             </div>
         </div>
 
-        <!-- content -->
+        <!-- CONTENT -->
         <div class="content mt-4">
 
-            <!-- action top -->
-            <div class="action-top d-flex justify-content-between align-items-center mb-3 bg-primary  p-3 rounded">
-                <!-- head -->
-                <h3 class="d-flex align-items-center gap-2" style="color:  white;">
-                    <i class="bi bi-receipt-cutoff"></i>
-                    Daftar Penjualan
-                </h3>
+            <!-- HEADER TABEL -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 bg-accent p-3 rounded-top">
 
-                <!-- button -->
-                <div class="action-export">
-                    <button class="btn btn-solid theme-success">
-                        <i class="bi bi-download"></i>
-                        export data
+                <h5 class="mb-0 text-white fw-bold" style="color: white;">
+                    <i class="bi bi-list-columns me-2"></i>
+                    Daftar Penjualan
+                </h5>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button class="btn btn-solid theme-success btn-sm">
+                        <i class="bi bi-file-earmark-excel me-1"></i>
+                        Export Excel
                     </button>
+
+                    <button class="btn btn-solid theme-primary btn-sm text-primary">
+                        <i class="bi bi-printer me-1"></i>
+                        Print
+                    </button>
+
                 </div>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-striped text-center table-hover">
-                    <thead>
+            <!-- TABEL -->
+            <div class="table-responsive border border-top-0 rounded-bottom">
+
+                <table class="table table-bordered table-hover align-middle mb-0 text-nowrap">
+
+                    <thead class="table-light text-center">
                         <tr>
-                            <th scope="col">Nomor</th>
-                            <th scope="col">No Nota</th>
-                            <th scope="col">Tanggal</th>
-                            <th scope="col">Customer/toko</th>
-                            <th scope="col">Keterangan</th>
-                            <th scope="col">Total</th>
-                            <th scope="col">Aksi</th>
+                            <th class="py-3">No</th>
+                            <th class="py-3">No Nota</th>
+                            <th class="py-3">Tanggal</th>
+                            <th class="py-3">Customer</th>
+                            <th class="py-3">Jenis</th>
+                            <th class="py-3">Keterangan</th>
+                            <th class="py-3">Total</th>
+                            <th class="py-3">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody>
+
+                    <tbody class="small">
+
                         <tr>
-                            <td>1</td>
-                            <td>NOTA001</td>
-                            <td>2023-01-01</td>
-                            <td>Customer 1</td>
-                            <td>Keterangan 1</td>
-                            <td>100000</td>
+                            <td class="text-center">1</td>
+
+                            <td class="fw-semibold">
+                                INV-20261218-102530
+                            </td>
+
+                            <td class="text-center">
+                                18/12/2026
+                            </td>
+
                             <td>
-                                <button class="btn btn-sm btn-solid theme-warning">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-                                <button class="btn btn-sm btn-solid theme-danger">
-                                    <i class="bi bi-trash"></i>
-                                </button>
+                                WISATA BUAH ANTASARI
+                            </td>
+
+                            <td class="text-center">
+                                TRANSFER
+                            </td>
+
+                            <td>
+                                Penjualan Tunai
+                            </td>
+
+                            <td class="text-end fw-bold">
+                                Rp 240.000
+                            </td>
+
+                            <td>
+                                <div class="d-flex justify-content-center gap-1">
+
+                                    <button class="btn btn-solid theme-warning btn-sm" title="Detail">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                    <button class="btn btn-solid theme-danger btn-sm" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+
+                                </div>
                             </td>
                         </tr>
+
                     </tbody>
+
                 </table>
             </div>
+
+            <!-- FOOTER -->
+            <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-3 bg-white border border-top-0 rounded-bottom p-3">
+
+                <small class="text-secondary">
+                    Menampilkan 1 - 2 dari 15 data
+                </small>
+
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+
+                        <li class="page-item disabled">
+                            <a class="page-link">«</a>
+                        </li>
+
+                        <li class="page-item active">
+                            <a class="page-link">1</a>
+                        </li>
+
+                        <li class="page-item">
+                            <a class="page-link">2</a>
+                        </li>
+
+                        <li class="page-item">
+                            <a class="page-link">3</a>
+                        </li>
+
+                        <li class="page-item">
+                            <a class="page-link">»</a>
+                        </li>
+
+                    </ul>
+                </nav>
+
+            </div>
+
         </div>
 
     </div>
@@ -271,5 +374,21 @@
 .growth {
     color: #159447 !important;
     font-weight: bold;
+}
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .table-header {
+        align-items: flex-start;
+    }
+
+    .table-header h5 {
+        font-size: 14px;
+    }
+
+    .table-footer {
+        justify-content: center !important;
+    }
 }
 </style>

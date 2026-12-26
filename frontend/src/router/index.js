@@ -63,11 +63,16 @@ const router = createRouter({
       name: "terjual",
       component: () => import("@/views/jual/jualview.vue"),
     },
-    // {
-    //   path: "/terjual/tambah",
-    //   name: "tambahterjual",
-    //   component: () => import("@/views/tambahterjualview.vue"),
-    // },
+    {
+      path: "/terjual/tambah",
+      name: "tambahterjual",
+      component: () => import("@/views/jual/formPenjualanview.vue"),
+    },
+    {
+      path: "/notaTagihan",
+      name: "nota",
+      component: () => import("@/views/notaTagihanview.vue"),
+    },
   ],
 });
 

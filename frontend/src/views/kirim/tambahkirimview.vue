@@ -1,4 +1,4 @@
-<template>
+ <template>
     <div class="container-fluid w-100 my-3 px-3 px-lg-4">
         <div class="card shadow-sm border-0 w-100">
             <div class="card-body p-3 p-lg-4">
@@ -309,6 +309,28 @@ const cariProduk = (index) => {
     }
 };
 
+// ENTER KODE -> PINDAH KE QTY
+const enterKode = async (index) => {
+    cariProduk(index);
+
+    if (barisBarang.value[index].produk) {
+        await nextTick();
+
+        document.querySelectorAll(".input-qty")[index]?.focus();
+    }
+};
+
+// ENTER QTY -> PINDAH KE KODE BARIS SELANJUTNYA
+const enterQty = async (index) => {
+    if (index === barisBarang.value.length - 1) {
+        tambahBaris();
+    }
+
+    await nextTick();
+
+    document.querySelectorAll(".input-kode")[index + 1]?.focus();
+};
+
 // HARGA PRODUK
 const hargaProduk = (baris) => {
     return (
@@ -370,6 +392,8 @@ const tambahBaris = () => {
         qty: "",
     });
 };
+
+
 
 // HAPUS BARIS
 const hapusBaris = (index) => {
@@ -560,27 +584,7 @@ const simpanInvoice = async () => {
     }
 };
 
-// ENTER KODE -> PINDAH KE QTY
-const enterKode = async (index) => {
-    cariProduk(index);
 
-    if (barisBarang.value[index].produk) {
-        await nextTick();
-
-        document.querySelectorAll(".input-qty")[index]?.focus();
-    }
-};
-
-// ENTER QTY -> PINDAH KE KODE BARIS SELANJUTNYA
-const enterQty = async (index) => {
-    if (index === barisBarang.value.length - 1) {
-        tambahBaris();
-    }
-
-    await nextTick();
-
-    document.querySelectorAll(".input-kode")[index + 1]?.focus();
-};
 
 // LOAD DATA
 onMounted(() => {

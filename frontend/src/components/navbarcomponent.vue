@@ -12,6 +12,7 @@ const masterDropdown = ref(
 
 const kirimDropdown = ref(route.path.startsWith('/kirim'))
 const terjualDropdown = ref(route.path.startsWith('/terjual'))
+const laporanDropdown = ref(route.path.startsWith('/laporan'))
 
 // SIDEBAR MOBILE
 const sidebarOpen = ref(false)
@@ -37,6 +38,10 @@ watch(
         if (path.startsWith('/terjual')) {
             terjualDropdown.value = true
         }
+
+        if (path.startsWith('/laporan')) {
+            laporanDropdown.value = true
+        }
     }
 )
 </script>
@@ -59,7 +64,8 @@ watch(
     </div>
 
     <!-- OVERLAY MOBILE -->
-    <div v-if="sidebarOpen" class="sidebar-overlay d-md-none" @click="tutupSidebar"></div>
+    <div v-if="sidebarOpen" class="sidebar-overlay d-md-none" @click="tutupSidebar">
+    </div>
 
     <!-- SIDEBAR -->
     <aside class="sidebar d-flex flex-column" :class="{ 'sidebar-open': sidebarOpen }">
@@ -75,6 +81,7 @@ watch(
                 <div class="fw-bold text-white">
                     NEXORA POS
                 </div>
+
                 <small class="text-secondary">
                     Management System
                 </small>
@@ -96,8 +103,10 @@ watch(
             <!-- DASHBOARD -->
             <RouterLink to="/dashboard" class="menu-link d-flex align-items-center gap-2 rounded-3"
                 exact-active-class="active">
+
                 <i class="bi bi-grid-1x2-fill"></i>
                 <span>Dashboard</span>
+
             </RouterLink>
 
             <!-- MASTER DATA -->
@@ -108,6 +117,7 @@ watch(
                         route.path.startsWith('/produk') ||
                         route.path.startsWith('/customer')
                 }" @click="masterDropdown = !masterDropdown">
+
                     <i class="bi bi-database-fill"></i>
 
                     <span class="flex-grow-1 text-start">
@@ -116,21 +126,27 @@ watch(
 
                     <i class="bi small" :class="masterDropdown
                         ? 'bi-chevron-up'
-                        : 'bi-chevron-down'"></i>
+                        : 'bi-chevron-down'">
+                    </i>
+
                 </button>
 
                 <div v-show="masterDropdown" class="submenu">
 
                     <RouterLink to="/produk" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
+
                         <i class="bi bi-box-seam"></i>
                         <span>Data Produk</span>
+
                     </RouterLink>
 
                     <RouterLink to="/customer" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
+
                         <i class="bi bi-shop-window"></i>
                         <span>Data Customer / Toko</span>
+
                     </RouterLink>
 
                 </div>
@@ -142,29 +158,36 @@ watch(
                 <button class="menu-link menu-button d-flex align-items-center gap-2 rounded-3 w-100 border-0" :class="{
                     'dropdown-active': route.path.startsWith('/kirim')
                 }" @click="kirimDropdown = !kirimDropdown">
+
                     <i class="bi bi-truck"></i>
 
                     <span class="flex-grow-1 text-start">
-                        Kirim
+                        Pengiriman
                     </span>
 
                     <i class="bi small" :class="kirimDropdown
                         ? 'bi-chevron-up'
-                        : 'bi-chevron-down'"></i>
+                        : 'bi-chevron-down'">
+                    </i>
+
                 </button>
 
                 <div v-show="kirimDropdown" class="submenu">
 
                     <RouterLink to="/kirim" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
+
                         <i class="bi bi-table"></i>
                         <span>Data Kirim</span>
+
                     </RouterLink>
 
                     <RouterLink to="/kirim/tambah" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
+
                         <i class="bi bi-plus-circle"></i>
                         <span>Tambah Data Kirim</span>
+
                     </RouterLink>
 
                 </div>
@@ -176,29 +199,88 @@ watch(
                 <button class="menu-link menu-button d-flex align-items-center gap-2 rounded-3 w-100 border-0" :class="{
                     'dropdown-active': route.path.startsWith('/terjual')
                 }" @click="terjualDropdown = !terjualDropdown">
+
                     <i class="bi bi-cart-check-fill"></i>
 
                     <span class="flex-grow-1 text-start">
-                        Terjual
+                        Penjualan
                     </span>
 
                     <i class="bi small" :class="terjualDropdown
                         ? 'bi-chevron-up'
-                        : 'bi-chevron-down'"></i>
+                        : 'bi-chevron-down'">
+                    </i>
+
                 </button>
 
                 <div v-show="terjualDropdown" class="submenu">
 
                     <RouterLink to="/terjual" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
+
                         <i class="bi bi-table"></i>
                         <span>Data Terjual</span>
+
                     </RouterLink>
 
                     <RouterLink to="/terjual/tambah" class="submenu-link d-flex align-items-center gap-2 rounded-2"
                         exact-active-class="active">
+
                         <i class="bi bi-plus-circle"></i>
                         <span>Tambah Data Terjual</span>
+
+                    </RouterLink>
+
+                </div>
+            </div>
+
+            <!-- LAPORAN -->
+            <div>
+
+                <button class="menu-link menu-button d-flex align-items-center gap-2 rounded-3 w-100 border-0" :class="{
+                    'dropdown-active': route.path.startsWith('/laporan')
+                }" @click="laporanDropdown = !laporanDropdown">
+
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+
+                    <span class="flex-grow-1 text-start">
+                        Laporan
+                    </span>
+
+                    <i class="bi small" :class="laporanDropdown
+                        ? 'bi-chevron-up'
+                        : 'bi-chevron-down'">
+                    </i>
+
+                </button>
+
+                <div v-show="laporanDropdown" class="submenu">
+
+                    <!-- INVOICE -->
+                    <RouterLink to="/laporan/invoice" class="submenu-link d-flex align-items-center gap-2 rounded-2"
+                        exact-active-class="active">
+
+                        <i class="bi bi-receipt"></i>
+                        <span>Invoice</span>
+
+                    </RouterLink>
+
+                    <!-- PENJUALAN -->
+                    <RouterLink to="/laporan/penjualan" class="submenu-link d-flex align-items-center gap-2 rounded-2"
+                        exact-active-class="active">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Penjualan</span>
+
+                    </RouterLink>
+
+                    <!-- DATA BARANG POS -->
+                    <RouterLink to="/laporan/barang-pos" class="submenu-link d-flex align-items-center gap-2 rounded-2"
+                        exact-active-class="active">
+
+                        <i class="bi bi-box-seam"></i>
+                        <span>Summary </span>
+
                     </RouterLink>
 
                 </div>
