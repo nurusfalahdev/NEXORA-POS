@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Tagihan;
@@ -13,7 +14,7 @@ class DatatagihanController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Data tagihan berhasil diambil',
+            'message' => 'Data detail tagihan berhasil diambil',
             'data' => $data
         ], 200);
     }
@@ -21,8 +22,7 @@ class DatatagihanController extends Controller
     public function show($id)
     {
         try {
-            // Ambil data tagihan berdasarkan ID
-            $tagihan = Tagihan::with('customer')->find($id);
+            $tagihan = Tagihan::with('customer')->findOrFail($id);
 
             if (!$tagihan) {
                 return response()->json([
@@ -31,9 +31,8 @@ class DatatagihanController extends Controller
                 ], 404);
             }
 
-            // Ambil detail barang
             $items = Tagihan_items::with('product')
-                ->where('tagihan_id', $tagihan->id)
+                ->where('tagihan_id', $id)
                 ->get();
 
             return response()->json([

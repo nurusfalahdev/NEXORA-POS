@@ -544,6 +544,11 @@ const simpanNota = async () => {
 
         const hasil = await response.json();
 
+        console.log('STATUS RESPONSE:', response.status);
+        console.log('HASIL RESPONSE API:', hasil);
+        console.log('DATA RESPONSE:', hasil.data);
+
+
         if (!response.ok) {
             const pesanError = hasil.errors
                 ? Object.values(hasil.errors).flat().join("\n")
@@ -552,9 +557,18 @@ const simpanNota = async () => {
             throw new Error(pesanError);
         }
 
-        // SIMPAN ID TAGIHAN
-        sessionStorage.setItem("tagihanId", hasil.data.id);
 
+        // AMBIL ID TAGIHAN DARI RESPONS API
+        const idTagihan = hasil.data?.id ?? hasil.data?.tagihan?.id;
+
+        if (!idTagihan) {
+            throw new Error('ID tagihan tidak ditemukan dari respons API.');
+        }
+
+        // SIMPAN ID TAGIHAN
+        sessionStorage.setItem('tagihanId', idTagihan);
+
+        // NOTIFIKASI BERHASIL
         await Swal.fire({
             icon: 'success',
             title: 'Berhasil',
@@ -563,7 +577,13 @@ const simpanNota = async () => {
             showConfirmButton: false,
         });
 
-        router.push('/notaTagihan');
+        // ARAHKAN KE HALAMAN CETAK NOTA
+        router.push({
+            name: 'notaTagihan',
+            params: {
+                id: idTagihan
+            }
+        });
 
     } catch (error) {
         console.error('Error simpan invoice:', error);

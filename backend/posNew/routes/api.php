@@ -44,6 +44,9 @@ Route::get('/nota-items/{id}', [Datanotacontroller::class, 'show']);
 // penjualan
 Route::get('/penjualan', [TagihanController::class, 'index']);
 Route::post('/penjualan', [TagihanController::class, 'store']);
+Route::delete('/penjualan/{id}', [TagihanController::class, 'destroy']);
+Route::put('/penjualan/{id}', [TagihanController::class, 'update']);
 
 // nota penjualan
+Route::get('/penjualan-items', [DatatagihanController::class, 'index']);
 Route::get('/penjualan-items/{id}', [DatatagihanController::class, 'show']);
