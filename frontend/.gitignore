@@ -37,3 +37,11 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+# Electron Build
+release/
+
+# Build
+dist/
+
+# Dependencies
+node_modules/
