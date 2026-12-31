@@ -31,7 +31,7 @@ Dashboard menyajikan ringkasan informasi bisnis dalam satu halaman sehingga peng
 
 ### Detail Dashboard
 
-![NEXORA POS Dashboard Detail](frontend/public/dashboard2.png.png)
+![NEXORA POS Dashboard Detail](frontend/public/dashboard2.png)
 
 Tampilan dashboard dirancang dengan pembagian informasi yang terstruktur agar pengguna dapat membaca data secara cepat. Grafik dan tabel membantu memberikan gambaran mengenai aktivitas penjualan serta pengiriman produk.
 
