@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Datanotacontroller;
 use App\Http\Controllers\DatatagihanController;
 use App\Http\Controllers\Notacontroller;
@@ -40,7 +41,6 @@ Route::put('/kirim/{id}', [Notacontroller::class, 'update']);
 Route::get('/nota-items', [Datanotacontroller::class, 'index']);
 Route::get('/nota-items/{id}', [Datanotacontroller::class, 'show']);
 
-
 // penjualan
 Route::get('/penjualan', [TagihanController::class, 'index']);
 Route::post('/penjualan', [TagihanController::class, 'store']);
@@ -50,3 +50,9 @@ Route::put('/penjualan/{id}', [TagihanController::class, 'update']);
 // nota penjualan
 Route::get('/penjualan-items', [DatatagihanController::class, 'index']);
 Route::get('/penjualan-items/{id}', [DatatagihanController::class, 'show']);
+
+// dashbooard
+Route::get('/dashboard', [DashboardController::class, 'index']);
+Route::get('/dashboard/chart-data', [DashboardController::class, 'chartData']);
+
+

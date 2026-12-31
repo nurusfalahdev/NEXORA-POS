@@ -1,344 +1,151 @@
-# 🚀 NEXORA POS
+# ✨ NEXORA POS
 
-<div align="center">
+### Sistem Kasir Digital Modern
 
-  <img src="frontend/public/logo.png" width="420" alt="Logo NEXORA POS">
+**Manage Smarter. Sell Better.**
 
-  # NEXORA POS
+NEXORA POS merupakan aplikasi Point of Sale (POS) yang dirancang untuk membantu pengelolaan bisnis, transaksi penjualan, data produk, pelanggan, pengiriman, dan laporan secara lebih praktis dan terorganisir.
 
-  ### Manage Smarter. Sell Better.
-
-  **Aplikasi Desktop untuk Pengelolaan Penjualan dan Operasional Bisnis**
-
-  NEXORA POS merupakan aplikasi Point of Sale (POS) yang dirancang untuk mempermudah pengelolaan transaksi penjualan, data produk, pelanggan, pengiriman, serta administrasi bisnis melalui satu sistem terintegrasi.
-
-  <br>
-
-  ![Status](https://img.shields.io/badge/STATUS-BETA-orange?style=for-the-badge)
-  ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-  ![Vue.js](https://img.shields.io/badge/Vue.js-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white)
-  ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-  ![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=for-the-badge&logo=electron&logoColor=white)
-
-  <br>
-
-  **[📥 Unduh Aplikasi](https://github.com/nurusfalahdev/NEXORA-POS/releases)**
-
-  **[📂 Lihat Repository](https://github.com/nurusfalahdev/NEXORA-POS)**
-
-</div>
+Dibangun dengan antarmuka modern, responsif, serta mengutamakan kemudahan penggunaan. NEXORA POS dapat dijalankan langsung melalui browser tanpa harus memasang aplikasi desktop. Bagi pengguna yang menginginkan pengalaman seperti aplikasi komputer, tersedia juga versi desktop yang dapat diunduh dan diinstal.
 
 ---
 
-## 📖 Tentang NEXORA POS
+## 🖥️ Preview Aplikasi
 
-**NEXORA POS** adalah aplikasi Point of Sale (POS) berbasis desktop yang dikembangkan untuk membantu bisnis dalam mengelola transaksi penjualan, inventaris produk, data pelanggan, pengiriman barang, dan informasi operasional secara terintegrasi.
+### Dashboard NEXORA POS
 
-Dibangun menggunakan teknologi modern dengan arsitektur REST API, NEXORA POS menggabungkan antarmuka aplikasi desktop yang responsif dengan backend Laravel dan database MySQL terpusat.
+Dashboard menyajikan ringkasan informasi bisnis dalam satu halaman sehingga pengguna dapat memantau kondisi operasional dengan lebih mudah.
 
-Aplikasi ini dirancang untuk memberikan pengalaman pengelolaan bisnis yang lebih praktis, efisien, terstruktur, dan mudah digunakan.
+![NEXORA POS Dashboard](frontend/public/dashboard1.png)
 
-### ⚠️ Status Pengembangan
+**Penjelasan tampilan Dashboard:**
 
-NEXORA POS saat ini masih berada dalam tahap **BETA**.
+1. **Informasi Transaksi** — Menampilkan jumlah transaksi yang tercatat dalam sistem.
+2. **Total Pendapatan** — Menampilkan akumulasi pendapatan dari transaksi penjualan.
+3. **Total Customer** — Menampilkan jumlah pelanggan yang terdaftar.
+4. **Grafik Pengiriman Produk** — Menampilkan informasi produk yang dikirim berdasarkan periode harian, mingguan, bulanan, dan tahunan.
+5. **Grafik Penjualan Produk** — Menampilkan data penjualan produk beserta jumlahnya berdasarkan periode yang dipilih.
+6. **10 Produk Terlaris** — Menampilkan daftar produk dengan jumlah penjualan tertinggi, termasuk kode produk, nama produk, jumlah terjual, dan total penjualan.
+7. **Ringkasan Aktivitas** — Menampilkan aktivitas transaksi dan pengiriman terbaru.
+8. **Informasi Sistem** — Menampilkan tanggal, waktu server, versi aplikasi, serta status server.
 
-Beberapa fitur utama sudah dapat digunakan, sedangkan sejumlah modul lainnya masih dalam proses pengembangan, pengujian, dan penyempurnaan.
+### Detail Dashboard
 
-Oleh karena itu, masih terdapat kemungkinan perubahan tampilan, penambahan fitur, maupun perbaikan fungsi pada versi berikutnya.
+![NEXORA POS Dashboard Detail](frontend/public/dashboard2.png.png)
 
-## 🖥️ Pratinjau Aplikasi
+Tampilan dashboard dirancang dengan pembagian informasi yang terstruktur agar pengguna dapat membaca data secara cepat. Grafik dan tabel membantu memberikan gambaran mengenai aktivitas penjualan serta pengiriman produk.
 
-### Halaman Penjualan
+---
 
-Berikut merupakan contoh tampilan halaman Penjualan pada aplikasi NEXORA POS.
+## 🚀 Fitur Utama
 
-<div align="center">
+| Fitur       | Deskripsi                                                         | Status             |
+| ----------- | ----------------------------------------------------------------- | ------------------ |
+| Dashboard   | Ringkasan transaksi, pendapatan, pelanggan, dan aktivitas bisnis. | Selesai            |
+| Master Data | Pengelolaan data produk dan pelanggan.                            | Selesai            |
+| Penjualan   | Pencatatan dan pengelolaan transaksi penjualan.                   | Selesai            |
+| Pengiriman  | Pengelolaan data pengiriman produk.                               | Selesai            |
+| Laporan     | Penyajian informasi transaksi dan data operasional.               | Dalam pengembangan |
+| Login       | Autentikasi dan pengelolaan akses pengguna.                       | Dalam pengembangan |
+| Grafik      | Visualisasi penjualan dan pengiriman berdasarkan periode.         | Selesai            |
+| Cetak Nota  | Mendukung pencetakan nota transaksi.                              | Selesai            |
 
-  <img src="frontend/public/contoh.png" width="100%" alt="Tampilan Halaman Penjualan NEXORA POS">
+---
 
-  **Gambar 1. Halaman Penjualan NEXORA POS**
+## 💻 Pilihan Penggunaan
 
-  <sub>Antarmuka pengelolaan transaksi penjualan dengan fitur pencarian, filter, ringkasan transaksi, ekspor Excel, dan pencetakan.</sub>
+NEXORA POS menyediakan dua pilihan penggunaan yang dapat disesuaikan dengan kebutuhan.
 
-</div>
+### 1. Versi Web
 
-### Fitur Halaman Penjualan
+Aplikasi dapat dijalankan langsung melalui browser seperti Google Chrome atau Microsoft Edge.
 
-| Fitur               | Keterangan                                                                          |
-| ------------------- | ----------------------------------------------------------------------------------- |
-| Ringkasan Transaksi | Menampilkan jumlah seluruh transaksi.                                               |
-| Status Terbayar     | Menampilkan jumlah transaksi yang telah dibayar.                                    |
-| Status Pending      | Menampilkan jumlah transaksi yang masih menunggu pembayaran.                        |
-| Total Customer      | Menampilkan jumlah pelanggan dalam data penjualan.                                  |
-| Pencarian           | Memudahkan pencarian transaksi berdasarkan kata kunci.                              |
-| Filter Tanggal      | Menampilkan transaksi berdasarkan rentang tanggal tertentu.                         |
-| Filter Keterangan   | Menyaring transaksi berdasarkan status atau keterangan.                             |
-| Daftar Penjualan    | Menampilkan nomor nota, tanggal, pelanggan, jenis, keterangan, dan total transaksi. |
-| Detail Transaksi    | Melihat informasi lengkap transaksi penjualan.                                      |
-| Hapus Transaksi     | Menghapus data transaksi yang dipilih.                                              |
-| Ekspor Excel        | Mengunduh data penjualan dalam format Excel.                                        |
-| Cetak               | Mencetak informasi data penjualan.                                                  |
+- Tidak perlu menginstal aplikasi desktop.
+- Lebih ringan karena berjalan melalui browser.
+- Dapat diakses dari perangkat lain selama terhubung ke jaringan dan server yang sama.
+- Pembaruan aplikasi dapat dilakukan melalui server.
 
-## ✨ Fitur Utama
+### 2. Versi Desktop
 
-NEXORA POS memiliki beberapa modul utama untuk mendukung pengelolaan operasional bisnis.
+NEXORA POS juga menyediakan aplikasi desktop berbasis Electron yang dapat diunduh dan diinstal pada komputer Windows.
 
-### 1. Dashboard
+- Tampilan aplikasi seperti perangkat lunak desktop.
+- Dapat dibuka melalui shortcut aplikasi.
+- Tidak perlu membuka browser secara manual.
+- Tetap membutuhkan koneksi ke server backend dan database yang digunakan NEXORA POS.
 
-Menyediakan halaman ringkasan informasi bisnis yang dirancang untuk membantu pengguna memantau aktivitas operasional.
+> **Catatan:** Versi web menjadi pilihan yang lebih ringan untuk penggunaan sehari-hari. Versi desktop disediakan sebagai alternatif bagi pengguna yang lebih nyaman menggunakan aplikasi terinstal. Kedua versi tetap terhubung ke backend dan database yang dikonfigurasi.
 
-Rencana pengembangan meliputi:
+---
 
-- Ringkasan transaksi.
-- Statistik penjualan.
-- Informasi aktivitas bisnis.
-- Visualisasi data operasional.
+## 🌐 Konfigurasi Server
 
-<sub>Status: Dalam Pengembangan.</sub>
+NEXORA POS memberikan fleksibilitas dalam menentukan server backend yang digunakan.
 
-### 2. Master Data
+Aplikasi tidak harus selalu terhubung ke server bawaan pengembang. Pengguna dapat menggunakan server milik sendiri, baik server lokal maupun server yang dihosting, dengan menyesuaikan alamat API pada file konfigurasi frontend.
 
-Modul untuk mengelola informasi dasar yang digunakan dalam kegiatan operasional bisnis.
+Contoh konfigurasi alamat server:
 
-**A. Pengelolaan Produk**
+```javascript
+const API_URL = 'http://localhost:8000/api';
+```
 
-- Menambahkan data produk.
-- Mengubah informasi produk.
-- Melihat daftar produk.
-- Menghapus data produk.
-- Mengelola kode dan nama produk.
-- Mengelola ukuran produk.
-- Mengelola harga dan satuan produk.
-- Impor data produk.
-- Ekspor data produk.
+Jika backend dijalankan pada server lain, alamat tersebut dapat disesuaikan, misalnya:
 
-**B. Pengelolaan Customer**
+```javascript
+const API_URL = 'http://192.168.1.10:8000/api';
+```
 
-- Menambahkan data pelanggan.
-- Mengubah informasi pelanggan.
-- Melihat daftar pelanggan.
-- Menghapus data pelanggan.
-- Mengelola kode pelanggan.
-- Mengelola nama pelanggan.
-- Mengelola alamat pelanggan.
-- Mengelola nomor telepon pelanggan.
+Ganti alamat contoh tersebut dengan alamat IP atau domain server milik pengguna.
 
-**C. Pengelolaan Toko**
+**Hal yang perlu diperhatikan:**
 
-- Mengelola informasi toko.
-- Mengelola data toko atau tujuan pengiriman.
-- Memelihara informasi operasional toko.
+- Pastikan backend Laravel berjalan pada server tujuan.
+- Pastikan database telah dikonfigurasi dan tersedia.
+- Pastikan perangkat pengguna dapat menjangkau server melalui jaringan.
+- Sesuaikan konfigurasi CORS dan keamanan API jika diperlukan.
+- Jika menggunakan versi desktop, lakukan build ulang setelah mengubah konfigurasi alamat server yang tertanam dalam aplikasi.
 
-### 3. Pengiriman
+Dengan konfigurasi ini, NEXORA POS dapat disesuaikan untuk berbagai lingkungan penggunaan dan kebutuhan infrastruktur.
 
-Modul untuk mengelola transaksi pengiriman barang beserta informasi terkait.
-
-Fitur yang tersedia:
-
-- Melihat daftar data pengiriman.
-- Menambahkan data pengiriman.
-- Mengelola informasi pelanggan.
-- Menambahkan produk ke dalam transaksi.
-- Mengatur jumlah barang.
-- Menghitung subtotal dan total transaksi.
-- Mengubah data pengiriman.
-- Melihat detail transaksi pengiriman.
-- Mencetak nota pengiriman.
-
-### 4. Penjualan
-
-Modul untuk mengelola dan memantau data transaksi penjualan.
-
-Fitur yang tersedia:
-
-- Melihat daftar transaksi penjualan.
-- Mencari data transaksi.
-- Memfilter transaksi berdasarkan rentang tanggal.
-- Memfilter transaksi berdasarkan keterangan.
-- Melihat ringkasan jumlah transaksi.
-- Melihat status pembayaran.
-- Melihat informasi pelanggan.
-- Melihat detail transaksi.
-- Menghapus transaksi.
-- Mengekspor data penjualan ke Excel.
-- Mencetak data penjualan.
-
-### 5. Laporan
-
-Modul yang dirancang untuk membantu pengguna memperoleh informasi dan evaluasi kegiatan bisnis.
-
-Pengembangan modul ini mencakup:
-
-- Penyajian informasi transaksi.
-- Ringkasan aktivitas penjualan.
-- Pengolahan data laporan.
-- Analisis informasi bisnis.
-
-<sub>Status: Dalam Pengembangan.</sub>
-
-### 6. Invoice
-
-Modul untuk mengelola dan menampilkan informasi invoice atau nota transaksi.
-
-Fitur yang direncanakan dan dikembangkan meliputi:
-
-- Menampilkan data invoice.
-- Mengakses informasi transaksi.
-- Menampilkan detail barang.
-- Menyediakan dokumentasi transaksi.
-
-## 📊 Status Pengembangan Fitur
-
-Berikut merupakan status pengembangan modul NEXORA POS.
-
-| No. | Modul                | Status             |
-| --- | -------------------- | ------------------ |
-| 1   | Master Data          | Tersedia           |
-| 2   | Pengelolaan Produk   | Tersedia           |
-| 3   | Pengelolaan Customer | Tersedia           |
-| 4   | Pengelolaan Toko     | Tersedia           |
-| 5   | Pengiriman           | Tersedia           |
-| 6   | Penjualan            | Tersedia           |
-| 7   | Invoice              | Tersedia           |
-| 8   | Dashboard            | Dalam Pengembangan |
-| 9   | Laporan              | Dalam Pengembangan |
-| 10  | Login                | Dalam Pengembangan |
-
-**Keterangan:**
-
-- **Tersedia:** Modul telah memiliki fungsi utama yang dapat digunakan.
-- **Dalam Pengembangan:** Modul masih dalam proses pengerjaan, pengujian, atau penyempurnaan.
-
-Status tersebut menunjukkan kondisi pengembangan saat ini dan dapat berubah pada rilis berikutnya.
+---
 
 ## 🛠️ Teknologi yang Digunakan
 
-NEXORA POS dikembangkan menggunakan beberapa teknologi berikut.
+**Frontend**
+- Vue.js
+- Vite
+- Bootstrap
+- Bootstrap Icons
+- Chart.js
+- JavaScript
 
-### Backend
+**Backend**
+- PHP
+- Laravel
+- Laravel Sanctum
+- REST API
 
-| Teknologi       | Kegunaan                                |
-| --------------- | --------------------------------------- |
-| Laravel 13      | Kerangka kerja backend aplikasi.        |
-| PHP             | Bahasa pemrograman backend.             |
-| MySQL           | Sistem manajemen basis data.            |
-| Laravel Sanctum | Infrastruktur autentikasi API.          |
-| REST API        | Komunikasi antara frontend dan backend. |
+**Database**
+- MySQL
 
-### Frontend
+**Desktop Application**
+- Electron
+- Electron Builder
 
-| Teknologi       | Kegunaan                                   |
-| --------------- | ------------------------------------------ |
-| Vue.js 3        | Kerangka kerja antarmuka aplikasi.         |
-| JavaScript      | Bahasa pemrograman frontend.               |
-| Bootstrap 6     | Kerangka kerja desain antarmuka.           |
-| Bootstrap Icons | Ikon antarmuka aplikasi.                   |
-| Vite            | Perangkat pengembangan dan build frontend. |
-| SweetAlert2     | Notifikasi dan dialog interaktif.          |
+---
 
-### Aplikasi Desktop
-
-| Teknologi | Kegunaan                                        |
-| --------- | ----------------------------------------------- |
-| Electron  | Mengemas aplikasi web menjadi aplikasi desktop. |
-| Windows   | Sistem operasi target aplikasi desktop.         |
-
-## 🏗️ Arsitektur Sistem
-
-NEXORA POS menggunakan arsitektur **Client-Server** dengan sistem pengelolaan data terpusat.
-
-```text
-       KOMPUTER PENGGUNA 1
-          NEXORA POS
-               |
-               |
-       KOMPUTER PENGGUNA 2
-          NEXORA POS
-               |
-               |
-       KOMPUTER PENGGUNA 3
-          NEXORA POS
-               |
-               |
-          REST API
-               |
-               |
-       SERVER NEXORA POS
-               |
-        Laravel Backend
-               |
-               |
-         MySQL Database
-```
-
-### Penjelasan Arsitektur
-
-- **Client:** Aplikasi NEXORA POS yang dipasang pada komputer pengguna.
-- **REST API:** Penghubung komunikasi antara aplikasi desktop dan server.
-- **Backend:** Laravel bertugas memproses permintaan dan mengelola logika aplikasi.
-- **Database:** MySQL menyimpan data transaksi, produk, pelanggan, dan informasi lainnya.
-- **Server:** Menyediakan layanan backend dan database yang digunakan secara terpusat.
-
-### Sistem Penggunaan Multi-Client
-
-NEXORA POS dirancang agar beberapa komputer dapat menggunakan aplikasi yang sama dengan terhubung ke satu server pusat.
-
-Dengan sistem ini:
-
-- Aplikasi dapat dipasang pada beberapa komputer.
-- Setiap komputer dapat mengakses server yang sama.
-- Data dikelola melalui database terpusat.
-- Pengguna tidak perlu membuat database terpisah pada setiap komputer.
-
-**Catatan:** Komputer pengguna harus memiliki koneksi jaringan ke server NEXORA POS. Server harus tetap aktif agar aplikasi dapat mengakses data dan menjalankan fungsi yang membutuhkan backend.
-
-## 📦 Unduh dan Instalasi
-
-### Untuk Pengguna
-
-Aplikasi NEXORA POS dapat diperoleh melalui halaman GitHub Releases.
-
-**Langkah instalasi:**
-
-1. Buka halaman [NEXORA POS Releases](https://github.com/nurusfalahdev/NEXORA-POS/releases).
-2. Pilih versi aplikasi terbaru.
-3. Unduh file instalasi pada bagian Assets.
-4. Jalankan file instalasi yang telah diunduh.
-5. Ikuti petunjuk instalasi hingga selesai.
-6. Buka aplikasi NEXORA POS melalui Desktop atau Start Menu.
-
-**Catatan penting:**
-
-- Pastikan komputer memiliki koneksi ke server NEXORA POS.
-- Pastikan server backend sedang berjalan.
-- Pastikan konfigurasi alamat server sudah sesuai.
-- Ketersediaan layanan bergantung pada koneksi ke server pusat.
-
-### Pembaruan Aplikasi
-
-Untuk mendapatkan versi terbaru NEXORA POS:
-
-1. Buka halaman GitHub Releases.
-2. Periksa versi terbaru yang tersedia.
-3. Unduh paket instalasi terbaru.
-4. Jalankan installer versi terbaru.
-5. Buka kembali aplikasi setelah proses instalasi selesai.
-
-Pastikan versi aplikasi desktop kompatibel dengan versi backend yang digunakan.
-
-## 👨‍💻 Panduan Pengembangan
-
-Bagian ini ditujukan bagi pengembang yang ingin menjalankan atau memodifikasi source code NEXORA POS.
+## 📦 Instalasi dan Menjalankan Proyek
 
 ### Persyaratan
 
 Pastikan perangkat telah memiliki:
 
-- PHP.
-- Composer.
-- Node.js dan npm.
-- MySQL.
-- Git.
+- Node.js dan npm
+- PHP
+- Composer
+- MySQL
+- Git
 
 ### 1. Clone Repository
 
@@ -348,82 +155,55 @@ git clone https://github.com/nurusfalahdev/NEXORA-POS.git
 cd NEXORA-POS
 ```
 
-### 2. Konfigurasi Backend
-
-Masuk ke direktori Laravel:
+### 2. Menjalankan Backend
 
 ```bash
 cd backend/posNew
-```
 
-Instal dependensi:
-
-```bash
 composer install
-```
 
-Buat file environment:
-
-```bash
 cp .env.example .env
-```
 
-Buat application key:
-
-```bash
 php artisan key:generate
 ```
 
-Atur konfigurasi database pada file `.env`:
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=nexora_pos
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Jalankan migrasi database:
+Atur konfigurasi database pada file `.env`, kemudian jalankan:
 
 ```bash
 php artisan migrate
-```
 
-Jalankan backend:
-
-```bash
 php artisan serve
 ```
 
-### 3. Konfigurasi Frontend
+### 3. Menjalankan Frontend
 
-Buka terminal baru dan masuk ke direktori frontend:
+Buka terminal baru:
 
 ```bash
 cd frontend
-```
 
-Instal dependensi:
-
-```bash
 npm install
-```
 
-Jalankan development server:
-
-```bash
 npm run dev
 ```
 
-### 4. Pengembangan Aplikasi Desktop
+Sesuaikan alamat API frontend dengan alamat server backend yang digunakan.
 
-NEXORA POS menggunakan Electron untuk menjalankan aplikasi dalam lingkungan desktop.
+### 4. Build Aplikasi Desktop
 
-Konfigurasi dan perintah untuk menjalankan maupun membangun aplikasi desktop dapat dilihat pada konfigurasi Electron dan `package.json` di direktori frontend.
+Untuk membuat installer aplikasi desktop Windows:
 
-## 📁 Struktur Direktori Proyek
+```bash
+cd frontend
+
+npm run desktop:build
+```
+
+Hasil build akan tersedia pada folder `frontend/release` sesuai konfigurasi Electron Builder.
+
+---
+
+## 📁 Struktur Proyek
 
 ```text
 NEXORA-POS/
@@ -437,8 +217,6 @@ NEXORA-POS/
 │
 ├── frontend/
 │   ├── public/
-│   │   └── logo.png
-│   │
 │   ├── src/
 │   ├── electron/
 │   ├── package.json
@@ -446,72 +224,51 @@ NEXORA-POS/
 │
 ├── docs/
 │   └── images/
-│       └── penjualan.png
+│       ├── dashboard.png
+│       └── dashboard-detail.png
 │
-├── .gitignore
 └── README.md
 ```
 
-## 🔄 Rilis dan Versi
+---
 
-Distribusi aplikasi NEXORA POS dilakukan melalui GitHub Releases.
+## 🤖 Proses Pengembangan
 
-Setiap rilis dapat mencakup:
+Pengembangan NEXORA POS dilakukan melalui proses perancangan, implementasi, pengujian, dan penyempurnaan secara bertahap.
 
-- Informasi versi aplikasi.
-- Catatan perubahan.
-- Penambahan fitur.
-- Peningkatan tampilan dan pengalaman pengguna.
-- Perbaikan kesalahan sistem.
-- Paket instalasi aplikasi desktop.
+Dalam proses pengembangannya, proyek ini turut memanfaatkan teknologi **Artificial Intelligence (AI)** sebagai pendukung untuk membantu eksplorasi solusi teknis, penyusunan kode, pemecahan masalah, serta penyempurnaan tampilan aplikasi.
 
-Untuk melihat versi terbaru, kunjungi:
-
-**[Halaman GitHub Releases NEXORA POS](https://github.com/nurusfalahdev/NEXORA-POS/releases)**
-
-## ⚠️ Informasi Versi BETA
-
-NEXORA POS saat ini masih berada dalam tahap pengembangan BETA.
-
-Walaupun beberapa modul utama telah tersedia, aplikasi masih membutuhkan pengujian dan penyempurnaan sebelum mencapai versi stabil.
-
-Pengguna perlu memperhatikan beberapa hal berikut:
-
-1. Beberapa fitur masih dalam proses pengembangan.
-2. Tampilan dan fungsi aplikasi dapat mengalami perubahan.
-3. Kesalahan sistem atau perilaku yang tidak terduga masih mungkin terjadi.
-4. Disarankan untuk melakukan pencadangan database secara berkala.
-5. Pastikan server dan database berjalan dengan baik sebelum menggunakan aplikasi.
-6. Gunakan versi terbaru untuk memperoleh perbaikan dan peningkatan yang tersedia.
-
-Pengembangan akan terus dilakukan untuk meningkatkan stabilitas, keamanan, fungsionalitas, dan pengalaman pengguna.
-
-## 👨‍💻 Pengembang
-
-<div align="center">
-
-  ### Nurus Falah Aditya Hidayat
-
-  **Mahasiswa Sistem Informasi**
-
-  Universitas Terbuka
-
-  <br>
-
-  [![GitHub](https://img.shields.io/badge/GitHub-nurusfalahdev-181717?style=for-the-badge&logo=github)](https://github.com/nurusfalahdev)
-
-</div>
+Pemanfaatan AI menjadi bagian dari proses pengembangan, sementara penyesuaian, integrasi, pengujian, dan keputusan implementasi tetap dilakukan oleh pengembang.
 
 ---
 
-<div align="center">
+## 📌 Status Pengembangan
 
-  **NEXORA POS**
+**NEXORA POS v1.0.1**
 
-  *Manage Smarter. Sell Better.*
+<badge color="success">Fitur utama tersedia</badge>
 
-  Dikembangkan dengan ❤️ menggunakan Laravel, Vue.js, dan Electron.
+NEXORA POS masih terus dikembangkan dan disempurnakan. Saat ini, terdapat dua bagian yang masih dalam proses pengembangan:
 
-  **© 2026 NEXORA POS. Hak Cipta Dilindungi.**
+- **Laporan:** Penyempurnaan fitur penyajian dan pengelolaan laporan bisnis.
+- **Login:** Pengembangan fitur autentikasi serta pengelolaan akses pengguna.
 
-</div>
+Fitur lainnya akan terus dievaluasi dan dikembangkan untuk meningkatkan kenyamanan, keandalan, serta fungsionalitas aplikasi.
+
+---
+
+## 👨‍💻 Developer
+
+**NEXORA POS**  
+Developed by **Nurus Falah Aditya Hidayat**
+
+GitHub: [@nurusfalahdev](https://github.com/nurusfalahdev)
+
+Repository: [NEXORA-POS](https://github.com/nurusfalahdev/NEXORA-POS)
+
+---
+
+<p align="center">
+  <strong>NEXORA POS</strong><br>
+  Manage Smarter. Sell Better.
+</p>
