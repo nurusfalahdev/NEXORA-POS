@@ -240,7 +240,7 @@ const getData = async () => {
 
         // Ambil data dari API
         const response = await fetch(
-            `http://localhost:8000/api/nota-items/${idNota}`,
+            `/api/nota-items/${idNota}`,
             {
                 headers: {
                     Accept: "application/json"

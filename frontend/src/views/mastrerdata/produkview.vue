@@ -277,7 +277,7 @@ const changePage = (page) => {
 // Mengambil data produk
 const getproduk = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:8000/api/produk');
+        const response = await fetch('/api/produk');
 
         if (!response.ok) {
             throw new Error('Gagal mengambil data');
@@ -313,7 +313,7 @@ function edit(item) {
 
 const saveEdit = async () => {
     try {
-        const response = await fetch(`http://127.0.0.1:8000/api/produk/${dataEdit.value.id}`,
+        const response = await fetch(`/api/produk/${dataEdit.value.id}`,
             {
                 method: 'PUT',
                 headers: {
@@ -367,7 +367,7 @@ const tambah = ref({
 
 const addData = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:8000/api/produk', {
+        const response = await fetch('/api/produk', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -441,7 +441,7 @@ const destroyData = async (id) => {
             return;
         }
         //  req ke backend
-        const response = await fetch(`http://127.0.0.1:8000/api/produk/${id}`, {
+        const response = await fetch(`/api/produk/${id}`, {
             method: 'DELETE',
             headers: {
                 'Accept': 'application/json'
@@ -494,7 +494,7 @@ const importExcel = async (event) => {
 
         // Kirim ke Laravel
         const response = await fetch(
-            'http://127.0.0.1:8000/api/produk/import',
+            '/api/produk/import',
             {
                 method: 'POST',
                 headers: {
@@ -540,7 +540,7 @@ const importExcel = async (event) => {
 const exportExcel = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:8000/api/produk/export',
+            '/api/produk/export',
             {
                 method: 'GET',
                 headers: {

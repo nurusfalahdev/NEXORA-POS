@@ -237,7 +237,7 @@ const loading = ref(false);
 const loadingData = ref(false);
 
 // URL API
-const API_URL = 'http://localhost:8000/api';
+const API_URL = '/api';
 
 const inputKode = ref([]);
 const inputQty = ref([]);

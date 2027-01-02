@@ -21,7 +21,7 @@
                 </div>
 
             </div>
-
+           
             <div class="date-filter">
                 <i class="bi bi-calendar3"></i>
 
@@ -297,7 +297,7 @@
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { Chart } from 'chart.js/auto'
 
-const API_URL = 'http://localhost:8000/api'
+const API_URL = '/api'
 
 // DATA STATISTIK
 const totalTransaksi = ref(0)
@@ -385,7 +385,7 @@ async function getDashboard() {
         aktivitas.value = data.aktivitas ?? []
 
         serverOnline.value = true
-        
+
         console.log('DATA DASHBOARD:', data)
 
     } catch (error) {

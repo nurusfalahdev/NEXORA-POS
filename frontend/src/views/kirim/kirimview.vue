@@ -125,7 +125,7 @@ const changePage = (page) => {
 // Mengambil data dari Laravel API
 const getnota = async () => {
     try {
-        const response = await fetch('http://localhost:8000/api/kirim');
+        const response = await fetch('/api/kirim');
 
         if (!response.ok) {
             throw new Error('Gagal mengambil data invoice');
@@ -164,7 +164,7 @@ const hapusNota = async (data) => {
 
     try {
         const response = await fetch(
-            `http://localhost:8000/api/kirim/${data.id}`,
+            `/api/kirim/${data.id}`,
             {
                 method: 'DELETE',
                 headers: {

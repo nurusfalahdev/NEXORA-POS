@@ -214,7 +214,7 @@ const datacustomer = ref([]);
 const getCustomer = async () => {
     try {
         const response = await fetch(
-            "http://localhost:8000/api/customer"
+            "/api/customer"
         );
 
         if (!response.ok) {
@@ -255,7 +255,7 @@ const dataProduk = ref([]);
 const getProduk = async () => {
     try {
         const response = await fetch(
-            "http://localhost:8000/api/produk"
+            "/api/produk"
         );
 
         if (!response.ok) {
@@ -530,7 +530,7 @@ const simpanInvoice = async () => {
         };
 
         const response = await fetch(
-            "http://localhost:8000/api/kirim",
+            "/api/kirim",
             {
                 method: "POST",
                 headers: {

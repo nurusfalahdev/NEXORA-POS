@@ -209,7 +209,7 @@ import { useRoute, useRouter } from "vue-router";
 const route = useRoute();
 const router = useRouter();
 
-const API_URL = "http://localhost:8000/api";
+const API_URL = "/api";
 
 const invoice = ref(null);
 const loading = ref(false);

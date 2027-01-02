@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "desktop": "electron .",
-    "desktop:build": "npm run build && electron-builder"
+    "desktop:build": "electron-builder --win nsis"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
@@ -58,7 +58,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },

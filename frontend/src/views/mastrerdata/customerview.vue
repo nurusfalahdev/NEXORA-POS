@@ -244,7 +244,7 @@ const formSection = ref(null);
 const getCustomer = async () => {
     try {
         const response = await fetch(
-            'http://localhost:8000/api/customer'
+            '/api/customer'
         );
 
         if (!response.ok) {
@@ -345,8 +345,8 @@ const tambahdata = async () => {
 
         // Tentukan URL
         const url = editingId.value
-            ? `http://localhost:8000/api/customer/${editingId.value}`
-            : 'http://localhost:8000/api/customer';
+            ? `/api/customer/${editingId.value}`
+            : '/api/customer';
 
         // Tentukan method
         const method = editingId.value ? 'PUT' : 'POST';
@@ -432,7 +432,7 @@ const kode_cust = ref('cust001');
 
 
 const generatekode = async () => {
-    const response = await fetch('http://localhost:8000/api/customer')
+    const response = await fetch('/api/customer')
     const result = await response.json()
 
     kode_cust.value = 'CUST' + '-' +
@@ -467,7 +467,7 @@ const destroy = async (id) => {
             return;
         }
 
-        const response = await fetch(`http://127.0.0.1:8000/api/customer/${id}`, {
+        const response = await fetch(`/api/customer/${id}`, {
             method: 'DELETE',
             headers: {
                 'Accept': 'application/json'

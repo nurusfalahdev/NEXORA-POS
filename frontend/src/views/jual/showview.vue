@@ -285,7 +285,7 @@ const products = ref([]);
 const loading = ref(false);
 const loadingData = ref(false);
 
-const API_URL = 'http://localhost:8000/api';
+const API_URL = '/api';
 
 // REFERENSI INPUT
 const inputKode = ref([]);
